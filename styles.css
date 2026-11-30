@@ -257,3 +257,34 @@
 .glass-graphic.has-mango .glass-liquid{background:linear-gradient(to top,#e7a83e 0 25%,#f5e6bd 25% 58%,#9bb45d 58% 100%)!important}
 .glass-graphic.has-dietcoke .glass-liquid{background:linear-gradient(to top,#3b3029 0 58%,#8ba75a 58% 100%)!important}
 @keyframes topper-in{from{opacity:0;transform:translateY(-10px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* Play Lab: make the vessel itself show each ingredient as it is added */
+.glass-graphic{position:relative;overflow:hidden;border-radius:14px 14px 34px 34px!important;background:linear-gradient(90deg,#ffffffb8,#fffdf3aa,#ffffffb8)!important;box-shadow:inset 7px 0 10px #ffffff9c, inset -7px 0 10px #c5d8ca55,0 12px 24px #174b3610!important}
+.glass-graphic:before{content:"";position:absolute;z-index:6;left:-3px;right:-3px;top:-5px;height:10px;border:3px solid #a9c7b8;border-radius:50%;background:#fffdf3}
+.glass-liquid{z-index:1!important;left:3px!important;right:3px!important;bottom:3px!important;height:0!important;border-radius:0 0 28px 28px!important;transition:height .5s,background .5s!important}
+.glass-graphic.has-matcha .glass-liquid{height:24%!important;background:linear-gradient(90deg,#78984c,#a7c76b,#6e9144)!important}
+.glass-graphic.has-ice .glass-liquid{height:32%!important}
+.glass-graphic.has-milk .glass-liquid{height:68%!important;background:linear-gradient(90deg,#e7e6cf,#f7f2df,#d9e2c6)!important}
+.glass-graphic.has-strawberry .glass-liquid{height:76%!important;background:linear-gradient(to top,#d95e73 0 26%,#f4d9d9 26% 62%,#a0bd67 62% 100%)!important}
+.glass-graphic.has-mango .glass-liquid{height:78%!important;background:linear-gradient(to top,#e6a12d 0 28%,#f6e7c2 28% 63%,#91b65d 63% 100%)!important}
+.glass-graphic.has-hotchoc .glass-liquid{height:82%!important;background:linear-gradient(to top,#68402f 0 58%,#f0e2c7 58% 72%,#8eb35b 72% 100%)!important}
+.glass-graphic.has-tiramisu .glass-liquid{height:82%!important;background:linear-gradient(to top,#77503d 0 25%,#f1e2cc 25% 52%,#8fb65d 52% 72%,#eee1cb 72% 100%)!important}
+.glass-graphic.has-dietcoke .glass-liquid{height:82%!important;background:linear-gradient(to top,#342a25 0 60%,#b7c1a1 60% 64%,#84a74e 64% 100%)!important}
+.glass-graphic.has-warm .glass-liquid{height:80%!important;background:linear-gradient(90deg,#b8ca8e,#e6e8c7,#a9c17b)!important}
+.glass-toppings{z-index:8!important;top:0!important;left:0!important;right:0!important;height:42%!important;align-content:flex-start}
+.glass-toppings .topper{font-size:24px!important}
+.glass-toppings .topper.cream{font-size:38px!important;filter:drop-shadow(0 2px 2px #6c4c3b55)}
+.glass-toppings .topper.mallow{font-size:21px!important;background:#fff8ed;border:1px solid #eadfce;border-radius:8px;padding:3px 5px}
+.glass-toppings .topper.berry{font-size:27px!important}
+.glass-toppings .topper.mango-piece{font-size:27px!important}
+.cola-can{display:none;position:absolute;z-index:9;left:58%;top:18%;width:48px;height:105px;border-radius:9px 9px 12px 12px;background:linear-gradient(90deg,#a71925,#ed2636 40%,#a90f20);border:2px solid #f6ebdd;box-shadow:inset 4px 0 5px #ffffff44,0 8px 14px #174b3620;align-items:center;justify-content:center;color:white;text-align:center;font:700 8px Arial;letter-spacing:.6px;transform:rotate(-8deg)}
+.cola-can:before{content:"";position:absolute;top:-5px;left:8px;right:8px;height:7px;border-radius:50%;background:#c5c8c4;border:1px solid #888}
+.cola-can.visible{display:flex}
+.cola-can.poured{animation:can-pour .65s ease-in-out forwards}
+@keyframes can-pour{to{transform:translate(-38px,30px) rotate(72deg)}}
+.bowl-graphic.has-powder .bowl-powder{background:#779a42!important}
+.blender-graphic.filled .blender-fruit{font-size:28px}
+.stage-scene.vessel-mug .glass-graphic{border-radius:18px 18px 38px 38px!important}
+.stage-scene.vessel-mug .glass-graphic:after{content:"";position:absolute;z-index:0;right:-25px;top:28px;width:34px;height:50px;border:7px solid #a9c7b8;border-left:0;border-radius:0 22px 22px 0}
+.stage-scene.vessel-coupe .glass-graphic{border-radius:8px 8px 45% 45%!important;clip-path:polygon(0 0,100% 0,92% 75%,70% 100%,30% 100%,8% 75%)}
