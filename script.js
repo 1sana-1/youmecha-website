@@ -210,7 +210,7 @@ updatePrices(); renderCart();
    tip.textContent="YOU DID IT · A little practice makes your perfect cup.";
    hint.textContent="RECIPE COMPLETE";label.textContent="100% COMPLETE";progress.style.width="100%";
    summary.textContent=recipes[state.recipe].name.toUpperCase()+" · MADE BY YOU ✳";
-   document.querySelector("#added-ingredient-art").innerHTML=state.done.map(id=>`<span class="art-piece">${artMap[id]||"✳"}</span>`).join("");
+   document.querySelector("#added-ingredient-art").innerHTML="";
    renderGlassToppings();
    stove.classList.remove("visible","on");return;
   }
@@ -221,7 +221,7 @@ updatePrices(); renderCart();
   scene.classList.toggle("vessel-mug",["warm","hotchoc"].includes(state.recipe));
   scene.classList.toggle("vessel-coupe",state.recipe==="tiramisu");
   const art=document.querySelector("#added-ingredient-art");
-  art.innerHTML=state.done.map(id=>`<span class="art-piece">${artMap[id]||"✳"}</span>`).join("");
+  art.innerHTML="";
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
   blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));
@@ -242,6 +242,8 @@ updatePrices(); renderCart();
    feedback.textContent="Almost! Follow the highlighted ingredient and drop it at the named station ✳";return;
   }
   state.done.push(id);
+  const scene=document.querySelector(".stage-scene");
+  scene.classList.remove("action-pop"); void scene.offsetWidth; scene.classList.add("action-pop");
   feedback.textContent=id==="blend"?"Whirr! Your strawberries are now a pink puree.":id==="berries"?"Fresh berries in the blender! Add a touch of sweetener if you like.":id==="stove"?"Flame on! Next, warm your milk gently and stay by the stove.":id==="warmmilk"?"Milk warmed. Turn off the flame before pouring.":id==="whisk"?"Lovely foam! Your base is smooth.":id==="ice"?"Clink! Ice added.":id==="pour"?"Beautiful pour. Keep going!":"Perfect — "+s[1]+" added.";
   render();
  }

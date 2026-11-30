@@ -331,3 +331,33 @@
 .stage-scene.vessel-mug .glass-graphic{border-radius:16px 16px 26px 26px!important}
 .stage-scene.vessel-mug .glass-graphic:after{content:"";position:absolute;z-index:0;right:-27px;top:25px;width:34px;height:54px;border:7px solid #a9c7b8;border-left:0;border-radius:0 24px 24px 0}
 .stage-scene.vessel-coupe .glass-graphic{border-radius:12px 12px 45% 45%!important;clip-path:polygon(0 0,100% 0,91% 76%,70% 100%,30% 100%,9% 76%)}
+
+/* Clean Play Lab composition: no floating ingredient confetti above the cup */
+#added-ingredient-art{display:none!important}
+.stage-scene{background:radial-gradient(ellipse at 50% 35%,#fffaf0 0%,#f8f1e2 62%,#efe5d0 100%)!important;box-shadow:inset 0 0 0 1px #e4d8c3,0 18px 38px #174b3610!important}
+.stage-scene:after{content:"";position:absolute;left:8%;right:8%;bottom:17px;height:3px;border-radius:50%;background:#c9a87966;box-shadow:0 5px 0 #c9a87933;pointer-events:none}
+.ingredient-tray{gap:12px!important;margin-top:30px!important}
+.ingredient{position:relative;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;cursor:grab!important}
+.ingredient:active{cursor:grabbing!important;transform:scale(.97)!important}
+.ingredient.current-ingredient{outline:2px solid #e94b3d!important;outline-offset:3px!important;box-shadow:0 10px 24px #174b3620!important}
+.ingredient.current-ingredient:after{content:"YOUR NEXT MOVE";position:absolute;left:0;right:0;bottom:-20px;font:8px var(--mono);letter-spacing:1px;color:#e94b3d;text-align:center}
+.bowl-graphic,.glass-graphic,.stove-graphic,.blender-graphic{transition:transform .3s ease,filter .3s ease,box-shadow .3s ease!important}
+.bowl-graphic.drag-target,.glass-graphic.drag-target,.stove-graphic.drag-target,.blender-graphic.drag-target{transform:translateY(-7px) scale(1.035)!important;filter:drop-shadow(0 0 12px #e94b3d55)!important}
+.glass-graphic{overflow:hidden!important}
+.glass-graphic:after{content:"";position:absolute;z-index:5;left:12%;right:12%;top:12%;height:8px;border-radius:50%;background:#ffffff6b;pointer-events:none}
+.glass-liquid{transform-origin:bottom;animation:liquid-settle .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes liquid-settle{0%{transform:scaleY(.12);opacity:.5}65%{transform:scaleY(1.04)}100%{transform:scaleY(1);opacity:1}}
+.glass-graphic.has-strawberry .glass-liquid{background:linear-gradient(to top,#d95770 0 31%,#f1cbd0 31% 66%,#91ad5d 66% 100%)!important}
+.glass-graphic.has-mango .glass-liquid{background:linear-gradient(to top,#e9a12b 0 34%,#f4dfb0 34% 68%,#88a94e 68% 100%)!important}
+.glass-graphic.has-hotchoc .glass-liquid{background:linear-gradient(to top,#593324 0 55%,#b58a69 55% 73%,#86a84f 73% 100%)!important}
+.glass-graphic.has-tiramisu .glass-liquid{background:linear-gradient(to top,#65402e 0 24%,#f1dfc5 24% 48%,#8cae58 48% 72%,#75503a 72% 100%)!important}
+.glass-graphic.has-dietcoke .glass-liquid{background:linear-gradient(to top,#302820 0 63%,#9da98a 63% 68%,#83a54b 68% 100%)!important}
+.glass-toppings{z-index:8!important;top:2%!important}
+.glass-toppings .topper{animation:topper-drop .5s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes topper-drop{0%{opacity:0;transform:translateY(-24px) scale(.65)}75%{transform:translateY(3px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.stage-scene.action-pop .glass-graphic,.stage-scene.action-pop .bowl-graphic{animation:station-pop .45s ease}
+@keyframes station-pop{0%{transform:scale(1)}45%{transform:scale(1.055) translateY(-5px)}100%{transform:scale(1)}}
+.stage-scene.action-pop:before{content:"✦";position:absolute;z-index:12;left:50%;top:16%;font-size:28px;color:#e94b3d;animation:sparkle-out .7s ease forwards;pointer-events:none}
+@keyframes sparkle-out{0%{opacity:0;transform:scale(.3) rotate(-25deg)}35%{opacity:1;transform:scale(1.2) rotate(15deg)}100%{opacity:0;transform:translateY(-22px) scale(.7)}}
+.game-feedback{min-height:28px;transition:opacity .2s ease}
+@media(max-width:760px){.ingredient.current-ingredient:after{bottom:-17px;font-size:7px}.ingredient-tray{row-gap:25px!important}}
