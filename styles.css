@@ -361,3 +361,87 @@
 @keyframes sparkle-out{0%{opacity:0;transform:scale(.3) rotate(-25deg)}35%{opacity:1;transform:scale(1.2) rotate(15deg)}100%{opacity:0;transform:translateY(-22px) scale(.7)}}
 .game-feedback{min-height:28px;transition:opacity .2s ease}
 @media(max-width:760px){.ingredient.current-ingredient:after{bottom:-17px;font-size:7px}.ingredient-tray{row-gap:25px!important}}
+
+/* Play Lab sound control */
+.playlab-audio-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 10px;padding:10px 13px;border:1px solid rgba(23,75,54,.18);background:rgba(255,250,240,.72)}
+.playlab-audio-bar span{font:10px/1.4 var(--mono,monospace);letter-spacing:.13em;color:var(--muted,#718579)}
+#playlab-sound-toggle{border:1px solid var(--green,#174b36);background:var(--green,#174b36);color:#fff8e9;padding:9px 13px;min-width:112px;font:11px var(--mono,monospace);letter-spacing:.08em;cursor:pointer;transition:transform .18s,background .18s}
+#playlab-sound-toggle:hover{transform:translateY(-2px);background:var(--red,#ef4b3d);border-color:var(--red,#ef4b3d)}
+#playlab-sound-toggle[aria-pressed="false"]{background:transparent;color:var(--green,#174b36)}
+@media(max-width:600px){.playlab-audio-bar{align-items:flex-start;flex-direction:column}}
+
+
+/* Play Lab scene tidy-up: clear the floating ingredient row and give each station its own space */
+.stage-scene{
+  width:min(100%,760px)!important;
+  min-height:350px!important;
+  height:350px!important;
+  display:block!important;
+  position:relative!important;
+  overflow:hidden!important;
+  padding:0!important;
+  border-radius:190px 190px 22px 22px!important;
+}
+.stage-scene .added-ingredient-art{display:none!important}
+.stage-scene .scene-sun{right:7%!important;top:22px!important;font-size:24px!important}
+.stage-scene .scene-counter{left:6%!important;right:6%!important;bottom:35px!important;height:8px!important}
+
+/* Three clear work zones: bowl left, optional stove/blender centre, glass right */
+.stage-scene .bowl-graphic{
+  position:absolute!important;left:7%!important;bottom:62px!important;
+  width:190px!important;height:112px!important;z-index:4!important;
+}
+.stage-scene .glass-graphic{
+  position:absolute!important;right:9%!important;bottom:62px!important;
+  width:128px!important;height:190px!important;z-index:5!important;
+}
+.stage-scene .stove-graphic{
+  display:none!important;position:absolute!important;
+  left:50%!important;bottom:62px!important;top:auto!important;
+  width:150px!important;height:105px!important;
+  transform:translateX(-50%)!important;z-index:3!important;
+}
+.stage-scene .stove-graphic.visible{display:block!important}
+.stage-scene .blender-graphic{
+  display:none!important;position:absolute!important;
+  left:50%!important;bottom:54px!important;top:auto!important;
+  width:150px!important;height:150px!important;
+  transform:translateX(-50%)!important;z-index:6!important;
+}
+.stage-scene .blender-graphic.visible{display:block!important}
+.stage-scene .blender-fruit{
+  left:34px!important;right:34px!important;top:38px!important;
+  z-index:8!important;font-size:22px!important;letter-spacing:-5px!important;
+  text-shadow:0 1px 3px #fff!important;
+}
+.stage-scene .blender-jar{z-index:4!important}
+.stage-scene .blender-base{z-index:5!important}
+.stage-scene .cola-can{
+  left:auto!important;right:27%!important;top:42px!important;
+  width:43px!important;height:88px!important;z-index:8!important;
+}
+.stage-scene .drop-hint{
+  left:0!important;right:0!important;bottom:8px!important;
+  white-space:normal!important;text-align:center!important;
+  z-index:12!important;
+}
+.stage-scene .glass-toppings{
+  left:8%!important;right:8%!important;top:8%!important;
+  height:34%!important;overflow:hidden!important;
+}
+.stage-scene .glass-graphic:before{z-index:6!important}
+.stage-scene .glass-graphic .glass-caption{z-index:7!important}
+.stage-scene .glass-graphic .glass-liquid{z-index:1!important}
+.stage-scene .glass-graphic .glass-ice{z-index:3!important}
+.stage-scene .glass-graphic .glass-toppings{z-index:8!important}
+
+/* Remove the extra ingredient emoji strip above the stations on all screen sizes */
+.added-ingredient-art,.added-ingredient-art .art-piece{display:none!important}
+@media(max-width:620px){
+  .stage-scene{height:300px!important;min-height:300px!important}
+  .stage-scene .bowl-graphic{left:3%!important;bottom:58px!important;width:142px!important;height:88px!important}
+  .stage-scene .glass-graphic{right:4%!important;bottom:58px!important;width:94px!important;height:150px!important}
+  .stage-scene .stove-graphic{left:51%!important;bottom:58px!important;transform:translateX(-50%) scale(.78)!important;transform-origin:bottom center!important}
+  .stage-scene .blender-graphic{left:50%!important;bottom:48px!important;transform:translateX(-50%) scale(.82)!important;transform-origin:bottom center!important}
+  .stage-scene .cola-can{right:23%!important;top:28px!important}
+}

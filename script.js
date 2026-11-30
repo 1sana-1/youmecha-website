@@ -73,7 +73,69 @@ updatePrices(); renderCart();
 
 /* Youmecha Play Lab — choose a recipe, drag each illustrated ingredient to its station. */
 (() => {
+
  const tray=document.querySelector("#ingredient-tray"); if(!tray)return;
+ // Tiny original sound effects generated with Web Audio (no external files or downloads).
+ let audioContext=null, soundEnabled=true;
+ const soundButton=document.querySelector("#playlab-sound-toggle");
+ function audio(){
+   if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
+   if(audioContext.state==="suspended") audioContext.resume();
+   return audioContext;
+ }
+ function tone(freq, start, duration, type="sine", volume=.045, endFreq=null){
+   const ctx=audio(), osc=ctx.createOscillator(), gain=ctx.createGain();
+   osc.type=type; osc.frequency.setValueAtTime(freq,ctx.currentTime+start);
+   if(endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq,ctx.currentTime+start+duration);
+   gain.gain.setValueAtTime(.0001,ctx.currentTime+start);
+   gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(ctx.currentTime+start);osc.stop(ctx.currentTime+start+duration+.03);
+ }
+ function noise(start,duration,volume=.025,filterFreq=1200){
+   const ctx=audio(), length=Math.max(1,Math.floor(ctx.sampleRate*duration));
+   const buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
+   for(let i=0;i<length;i++) data[i]=(Math.random()*2-1)*(1-i/length);
+   const src=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+   src.buffer=buffer;filter.type="lowpass";filter.frequency.value=filterFreq;
+   gain.gain.setValueAtTime(volume,ctx.currentTime+start);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);
+   src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+   src.start(ctx.currentTime+start);src.stop(ctx.currentTime+start+duration);
+ }
+ function playSound(kind){
+   if(!soundEnabled)return;
+   try{
+     if(kind==="whisk" || kind==="blend"){
+       noise(0,.48,.035,kind==="blend"?650:2200);
+       tone(kind==="blend"?180:520,0,.42,"triangle",.025,kind==="blend"?95:760);
+       if(kind==="whisk") {tone(620,.18,.18,"sine",.018,820);tone(540,.36,.18,"sine",.018,760);}
+     } else if(kind==="stove"){
+       noise(0,.65,.035,500);tone(110,.02,.45,"sawtooth",.018,150);
+     } else if(kind==="warmmilk" || kind==="hotmilk"){
+       tone(440,0,.22,"sine",.025,520);tone(554,.19,.28,"sine",.022,660);
+     } else if(kind==="ice"){
+       [880,1175,1480].forEach((f,i)=>tone(f,i*.045,.22,"triangle",.035,f*.72));
+       noise(0,.16,.018,3000);
+     } else if(kind==="pour" || kind==="milk" || kind==="water" || kind==="cola" || kind==="mango" || kind==="puree" || kind==="cream"){
+       noise(0,.55,kind==="cola"?.045:.03,kind==="cola"?700:1500);
+       tone(kind==="cola"?180:420,.03,.38,"sine",.018,kind==="cola"?115:330);
+     } else if(kind==="matcha"){
+       tone(660,0,.16,"sine",.025,880);tone(880,.13,.2,"sine",.022,1040);
+     } else if(kind==="mallows" || kind==="garnish" || kind==="cocoa"){
+       tone(740,0,.12,"sine",.025,980);tone(990,.12,.18,"sine",.02,1240);
+     } else {
+       tone(520,0,.12,"sine",.022,660);tone(780,.12,.2,"sine",.02,980);
+     }
+   }catch(e){/* Audio is an enhancement; the recipe remains playable if unavailable. */}
+ }
+ if(soundButton){
+   const paintSoundButton=()=>{soundButton.setAttribute("aria-pressed",String(soundEnabled));soundButton.innerHTML=soundEnabled?"♫ SOUND ON":"♪ SOUND OFF";};
+   soundButton.addEventListener("click",()=>{soundEnabled=!soundEnabled;if(soundEnabled){try{audio();playSound("complete");}catch(e){}}paintSoundButton();});
+   paintSoundButton();
+ }
+
  const bowl=document.querySelector("#bowl-graphic"), glass=document.querySelector("#glass-graphic"), stove=document.querySelector("#stove-graphic"), blender=document.querySelector("#blender-graphic");
  const title=document.querySelector("#game-title"), desc=document.querySelector("#game-description"), tip=document.querySelector("#game-tip");
  const kicker=document.querySelector("#game-kicker"), hint=document.querySelector("#drop-hint"), feedback=document.querySelector("#game-feedback");
@@ -221,7 +283,7 @@ updatePrices(); renderCart();
   scene.classList.toggle("vessel-mug",["warm","hotchoc"].includes(state.recipe));
   scene.classList.toggle("vessel-coupe",state.recipe==="tiramisu");
   const art=document.querySelector("#added-ingredient-art");
-  art.innerHTML="";
+  art.innerHTML=""; art.style.display="none";
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
   blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));
@@ -241,6 +303,7 @@ updatePrices(); renderCart();
   if(id!==s[0] || (targetName && targetName!==expectedTarget)){
    feedback.textContent="Almost! Follow the highlighted ingredient and drop it at the named station ✳";return;
   }
+  playSound(id);
   state.done.push(id);
   const scene=document.querySelector(".stage-scene");
   scene.classList.remove("action-pop"); void scene.offsetWidth; scene.classList.add("action-pop");
@@ -255,7 +318,7 @@ updatePrices(); renderCart();
   target.addEventListener("click",()=>{const s=current();if(s && ((s[2]==="BOWL"&&target===bowl)||(s[2]==="GLASS"&&target===glass)||(s[2]==="STOVE"&&target===stove)||(s[2]==="BLENDER"&&target===blender)))add(s[0],s[2]);});
  });
  tray.addEventListener("click",e=>{const el=e.target.closest(".ingredient");if(el)add(el.dataset.ingredient);});
- recipeButtons.forEach(btn=>btn.addEventListener("click",()=>{state.recipe=btn.dataset.recipe;state.done=[];recipeButtons.forEach(b=>b.classList.toggle("active",b===btn));bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="New recipe selected! Follow the illustrated steps.";render();}));
+ recipeButtons.forEach(btn=>btn.addEventListener("click",()=>{playSound("complete");state.recipe=btn.dataset.recipe;state.done=[];recipeButtons.forEach(b=>b.classList.toggle("active",b===btn));bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="New recipe selected! Follow the illustrated steps.";render();}));
  document.querySelectorAll(".drink-tab").forEach(btn=>btn.addEventListener("click",()=>{
    const chosen=btn.dataset.drink==="hot"?"warm":"iced";
    state.recipe=chosen;state.done=[];
@@ -265,7 +328,7 @@ updatePrices(); renderCart();
    feedback.textContent=chosen==="warm"?"Warm matcha station ready — let's heat the milk gently.":"Iced matcha station ready — let's build your glass.";
    render();
  }));
- document.querySelector("#reset-game").addEventListener("click",()=>{state.done=[];bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="Fresh start! Let's make it again.";render();});
+ document.querySelector("#reset-game").addEventListener("click",()=>{playSound("complete");state.done=[];bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="Fresh start! Let's make it again.";render();});
  render();
 })();
 
