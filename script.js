@@ -1,19 +1,17 @@
 /*
   YOUMECHA STORE SETTINGS
-  1) Replace the sample WhatsApp number below with your number, including country code.
-  2) Set product prices in INR (numbers only).
-  3) Add a Razorpay Payment Link URL if you want the PAY ONLINE button to work.
-  4) Add your Instagram profile URL.
+  1) Product prices are in INR.
+  2) Add your secure Razorpay checkout integration before accepting live payments.
+  3) Add your Instagram profile URL.
 */
 const STORE = {
-  whatsappNumber: "91XXXXXXXXXX", // Example format: 919876543210
   instagramUrl: "https://www.instagram.com/",
   currency: "INR",
   products: {
     "a30": { name: "Shizuoka Ceremonial A — Matcha Powder 30g", price: 999 },
     "aa30": { name: "Shizuoka Ceremonial AA — Matcha Powder 30g", price: 1299 }
   },
-  razorpayPaymentLink: "" // Paste your active Razorpay Payment Link URL here
+  razorpayPaymentLink: "" // Add only after configuring a suitable checkout flow
 };
 
 const cart = {};
@@ -50,37 +48,19 @@ function renderCart() {
 }
 function openCart() { $("#cart-overlay").classList.add("open"); $("#cart-overlay").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
 function closeCart() { $("#cart-overlay").classList.remove("open"); $("#cart-overlay").setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
-function orderMessage() {
-  const ids = Object.keys(cart).filter(id => cart[id] > 0);
-  if (!ids.length) { toast("Your bag is empty."); return null; }
-  const lines = ids.map(id => `${STORE.products[id].name} × ${cart[id]} — ${money(STORE.products[id].price * cart[id])}`);
-  const total = ids.reduce((sum,id) => sum + STORE.products[id].price * cart[id], 0);
-  return `Hi Youmecha! I'd like to place an order:\n${lines.join("\n")}\nSubtotal: ${money(total)}\nPlease confirm shipping charges and payment details.`;
-}
-function whatsappOrder() {
-  const message = orderMessage(); if (!message) return;
-  if (!/^\d{10,15}$/.test(STORE.whatsappNumber)) { toast("Add your WhatsApp number in script.js first."); return; }
-  window.open(`https://wa.me/${STORE.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-}
 document.querySelectorAll(".add-to-cart").forEach(btn => btn.addEventListener("click", () => add(btn.dataset.product)));
 $("#open-cart").addEventListener("click", openCart);
 $("#close-cart").addEventListener("click", closeCart);
 $("#close-cart-backdrop").addEventListener("click", closeCart);
-$("#whatsapp-checkout").addEventListener("click", whatsappOrder);
 $("#cart-items").addEventListener("click", e => {
   const plus = e.target.closest("[data-plus]"), minus = e.target.closest("[data-minus]");
   if (plus) { cart[plus.dataset.plus]++; renderCart(); }
   if (minus) { cart[minus.dataset.minus]--; renderCart(); }
 });
 $("#payment-checkout").addEventListener("click", e => {
-  if (!STORE.razorpayPaymentLink) { e.preventDefault(); toast("Add your Razorpay Payment Link in script.js first."); }
+  if (!STORE.razorpayPaymentLink) { e.preventDefault(); toast("Online checkout is being set up. Please check back soon."); }
 });
 $("#instagram-link").href = STORE.instagramUrl;
-$("#whatsapp-footer").addEventListener("click", e => {
-  e.preventDefault();
-  if (!/^\d{10,15}$/.test(STORE.whatsappNumber)) { toast("Add your WhatsApp number in script.js first."); return; }
-  window.open(`https://wa.me/${STORE.whatsappNumber}`, "_blank", "noopener");
-});
 $("#menu-toggle").addEventListener("click", () => {
   const nav = document.querySelector(".desktop-nav");
   const open = nav.style.display === "flex";
