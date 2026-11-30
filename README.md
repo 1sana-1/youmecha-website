@@ -1,6 +1,6 @@
 # Youmecha website — free launch kit
 
-A responsive static storefront for Youmecha. It includes a product catalogue, cart,  order flow, and a placeholder for a Razorpay Payment Link.
+A responsive static storefront for Youmecha. It includes a product catalogue, cart,  order flow, and a placeholder for a future secure Razorpay integration.
 
 ## Files
 - `index.html` — website content
@@ -46,3 +46,7 @@ Netlify's free-plan limits and terms can change. A free hosting subdomain is inc
 - Test checkout on mobile before sharing widely.
 
 Customer support: youmeandcha@gmail.com | +91 93254 03544 | Monday–Saturday, 10 AM–6 PM.
+
+
+## Play Lab recipes
+The Play Lab includes Classic Iced Matcha, Warm Matcha (with a gas-stove milk-warming step), Strawberry Matcha, Mango Matcha, Diet Coke Matcha, and Tiramisu Hot Chocolate. Recipe quantities are suggested starting points; adjust to taste and follow safe kitchen practices. The stove interaction is a visual learning step, not a substitute for adult supervision or safe cooking practices.

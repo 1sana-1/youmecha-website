@@ -89,11 +89,26 @@
     <section class="ritual section-pad" id="ritual">
       <div class="section-heading ritual-heading"><div><p class="eyebrow dark-eyebrow">THE 3-STEP RESET</p><h2>Make a little<br><em>me-time.</em></h2></div><p class="section-intro">No complicated rules. Just a few minutes, your favourite glass and a little green magic.</p></div>
       <div class="steps">
-        <div class="step"><span class="step-num">01</span><div class="step-icon">🥄</div><h3>SCOOP</h3><p>Add 1–2g of matcha to your bowl. Sift if you’re feeling fancy.</p></div>
-        <div class="step"><span class="step-num">02</span><div class="step-icon">〰</div><h3>WHISK</h3><p>Add a splash of warm water and whisk until smooth and frothy.</p></div>
-        <div class="step"><span class="step-num">03</span><div class="step-icon">♡</div><h3>SIP</h3><p>Pour over ice, add your milk of choice and enjoy your moment.</p></div>
+        <div class="step"><span class="step-num">01</span><div class="step-icon">🥄</div><h3>SCOOP</h3><p>Add 3–4g of matcha to your bowl. Sift if you’re feeling fancy.</p></div>
+        <div class="step"><span class="step-num">02</span><div class="step-icon">〰</div><h3>WHISK</h3><p>Add 60ml of warm water (around 70–80°C) and whisk until smooth and frothy.</p></div>
+        <div class="step"><span class="step-num">03</span><div class="step-icon">♡</div><h3>SIP</h3><p>Pour over ice, add around 150ml of your milk of choice and enjoy your moment.</p></div>
       </div>
       <p class="ritual-footnote">Preparation is a suggestion — follow the instructions on your product label.</p>
+    </section>
+
+    <section class="temperature-lab section-pad" id="water-temperature">
+      <div class="temperature-copy">
+        <p class="eyebrow">WHY YOURS TASTED BAD</p>
+        <h2>It's the water.<br><em>not the tea.</em></h2>
+        <p class="temperature-hindi">घास जैसा लगता है? पानी बहुत गरम हो सकता है।</p>
+        <p class="temperature-description">Water that's too hot can make matcha taste harsh or bitter. Move the dial and see why temperature matters. Aim for a gentle 70–80°C pour.</p>
+      </div>
+      <div class="temperature-panel">
+        <div class="temperature-reading"><span id="temperature-value">78</span><small>°C</small></div>
+        <input id="temperature-slider" type="range" min="40" max="100" value="78" step="1" aria-label="Matcha water temperature in degrees Celsius">
+        <div class="temperature-status" id="temperature-status" aria-live="polite">SWEET SPOT</div>
+        <p id="temperature-message">Warm enough to bring out the flavour, without making your matcha taste harsh.</p>
+      </div>
     </section>
 
 
@@ -104,10 +119,20 @@
       </div>
       <div class="mix-game">
         <div class="mix-game-top">
-          <div><span class="mini-label">CHOOSE YOUR LITTLE RITUAL</span><div class="drink-choice">
+          <div class="recipe-picker-wrap"><span class="mini-label">PICK A RECIPE TO PLAY</span>
+            <div class="recipe-picker" id="recipe-picker" role="group" aria-label="Choose a recipe">
+              <button class="recipe-tab active" data-recipe="iced" type="button">🧊 Classic Iced Matcha</button>
+              <button class="recipe-tab" data-recipe="warm" type="button">♨️ Warm Matcha</button>
+              <button class="recipe-tab" data-recipe="strawberry" type="button">🍓 Strawberry Matcha</button>
+              <button class="recipe-tab" data-recipe="mango" type="button">🥭 Mango Matcha</button>
+              <button class="recipe-tab" data-recipe="dietcoke" type="button">🥤 Diet Coke Matcha</button>
+              <button class="recipe-tab" data-recipe="tiramisu" type="button">🍫 Tiramisu Hot Chocolate</button>
+            </div>
+          </div>
+          <div class="mix-game-top-right"><span class="mini-label">CHOOSE YOUR LITTLE RITUAL</span><div class="drink-choice">
             <button class="drink-tab active" data-drink="iced" type="button">🧊 ICED MATCHA</button>
             <button class="drink-tab" data-drink="hot" type="button">☁️ WARM MATCHA</button>
-          </div></div>
+          </div></div></div>
           <div class="game-progress"><span id="game-step-label">STEP 1 OF 5</span><div class="progress-track"><i id="game-progress-fill"></i></div></div>
         </div>
         <div class="mix-game-body">
@@ -124,6 +149,7 @@
               <div class="scene-sun">✳</div>
               <div class="bowl-graphic" id="bowl-graphic"><span class="bowl-powder" id="bowl-powder"></span><span class="bowl-caption">WHISKING<br>BOWL</span></div>
               <div class="glass-graphic" id="glass-graphic"><span class="glass-liquid" id="glass-liquid"></span><span class="glass-ice" id="glass-ice"></span><span class="glass-caption">YOUR<br>GLASS</span></div>
+              <div class="stove-graphic" id="stove-graphic" aria-label="Illustrated gas stove and saucepan"><span class="stove-flame"></span><span class="stove-pan"><i></i></span><span class="stove-caption">GAS STOVE</span></div>
               <div class="scene-counter"></div>
               <div class="drop-hint" id="drop-hint">DROP 4g MATCHA INTO THE BOWL</div>
             </div>

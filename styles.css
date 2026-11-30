@@ -136,3 +136,44 @@
 .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px 0;border-top:1px solid #476b5b;border-bottom:1px solid #476b5b}
 .footer-links div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.footer-links strong{font:10px var(--mono);letter-spacing:1px;color:#b9c9bb;margin-bottom:5px}.footer-links a{font-size:13px;color:var(--cream)}.footer-links a:hover{color:var(--lime)}
 @media(max-width:760px){.care-grid{grid-template-columns:1fr}.policy-section{display:block;padding-top:60px;padding-bottom:60px}.policy-copy{margin-top:25px}.footer-links{grid-template-columns:1fr 1fr;gap:18px}.customer-care{padding-top:65px;padding-bottom:65px}}
+
+
+/* Recipe selector + illustrated gas stove */
+.recipe-picker-wrap{max-width:760px;min-width:0}
+.recipe-picker{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.recipe-tab{border:1px solid #c9cbbb;background:#fffaf0;color:#174b36;padding:9px 11px;font:10px "DM Mono",monospace;cursor:pointer;transition:.18s}
+.recipe-tab:hover,.recipe-tab.active{background:#174b36;color:#fff5e6;border-color:#174b36}
+.mix-game-top{align-items:start!important}
+.mix-game-top-right{margin-top:17px;min-width:200px}
+.stove-graphic{display:none;position:absolute;left:50%;bottom:35px;transform:translateX(-50%);width:145px;height:92px;border-radius:12px 12px 8px 8px;background:linear-gradient(#e8e0cf,#b9b09e);border:3px solid #7c8478;box-shadow:0 8px 0 #d0c6b4}
+.stove-graphic.visible{display:block}
+.stove-pan{position:absolute;width:85px;height:23px;left:25px;top:-18px;border:4px solid #65736b;border-bottom:7px solid #65736b;border-radius:8px 8px 20px 20px;background:#d7ddd2}
+.stove-pan:after{content:"";position:absolute;width:43px;height:6px;background:#65736b;right:-42px;top:5px;border-radius:5px}
+.stove-pan i{display:block;width:20px;height:7px;background:#f5efdf;border-radius:50%;margin:3px auto}
+.stove-flame{position:absolute;display:none;left:53px;top:5px;width:36px;height:29px;background:radial-gradient(ellipse at 50% 80%,#ffd65e 0 20%,#f05b38 25% 45%,transparent 70%);filter:drop-shadow(0 0 7px #f07b39);border-radius:50% 50% 45% 45%}
+.stove-graphic.on .stove-flame{display:block;animation:flame-flicker .45s infinite alternate}
+.stove-caption{position:absolute;bottom:7px;left:0;right:0;text-align:center;font:8px "DM Mono",monospace;color:#33483d;letter-spacing:1px}
+@keyframes flame-flicker{from{transform:scale(.85) rotate(-4deg)}to{transform:scale(1.08) rotate(4deg)}}
+.ingredient-art.stove-art{width:46px;height:34px;margin:0 auto 6px;position:relative;display:block}
+.stove-art:before{content:"";position:absolute;left:5px;right:5px;bottom:3px;height:14px;border:3px solid #66766b;border-radius:5px;background:#c8c5b7}
+.stove-art:after{content:"";position:absolute;left:17px;top:1px;width:12px;height:18px;border-radius:50%;background:radial-gradient(ellipse,#ffd45d 0 25%,#f05a3b 40%,transparent 70%)}
+.ingredient-art.pan-art{width:46px;height:32px;margin:0 auto 6px;position:relative;display:block}
+.pan-art:before{content:"";position:absolute;left:4px;top:7px;width:30px;height:14px;border:3px solid #69776d;border-radius:5px 5px 15px 15px;background:#dfe6da}
+.pan-art:after{content:"";position:absolute;left:31px;top:12px;width:13px;height:5px;background:#69776d;border-radius:4px}
+@media(max-width:760px){.mix-game-top{display:block!important}.recipe-picker{gap:6px}.recipe-tab{font-size:9px;padding:8px}.mix-game-top-right{margin-top:18px}.stove-graphic{bottom:30px;transform:translateX(-50%) scale(.82);transform-origin:bottom center}}
+
+
+/* Interactive water-temperature explainer */
+.temperature-lab{background:#206c66;color:#fff4df;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.temperature-copy .eyebrow{color:#d9ed77;letter-spacing:2px}
+.temperature-copy h2{font-family:Georgia,serif;font-size:clamp(54px,6.5vw,90px);line-height:.95;letter-spacing:-3px;font-weight:400;margin:0}
+.temperature-copy h2 em{color:#f0a0ae}
+.temperature-hindi{font-size:clamp(20px,2.2vw,30px);color:#f0a0ae;margin:24px 0}
+.temperature-description{max-width:560px;font-size:16px;line-height:1.9;color:#e2eee4}
+.temperature-panel{min-height:390px;border:1px solid #a6c9bd;padding:45px 8%;display:flex;flex-direction:column;justify-content:center;text-align:center;outline:1px solid #a6c9bd;outline-offset:-10px}
+.temperature-reading{display:flex;align-items:flex-start;justify-content:center;gap:8px;font:clamp(100px,13vw,170px)/.95 Georgia,serif;color:#fff4df}
+.temperature-reading small{font:32px var(--sans);margin-top:20px}
+#temperature-slider{width:100%;margin:42px 0 30px;accent-color:#f0a0ae;cursor:pointer}
+.temperature-status{font:clamp(22px,3vw,34px) Georgia,serif;color:#f0a0ae;margin-bottom:12px}
+.temperature-panel p{font-size:14px;line-height:1.7;color:#e2eee4;margin:0 auto;max-width:420px}
+@media(max-width:760px){.temperature-lab{grid-template-columns:1fr;gap:35px;padding:75px 7%}.temperature-panel{min-height:310px;padding:35px 8%}.temperature-copy h2{font-size:60px}.temperature-description{font-size:14px}}
