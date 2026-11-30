@@ -107,7 +107,8 @@ updatePrices(); renderCart();
    ["puree","30ml STRAWBERRY PUREE","GLASS","07 / THE PINK BASE","Pour your homemade puree.","Pour about 30ml of your fresh strawberry puree into the bottom of your glass.","FRUITY BASE · 30ml homemade strawberry puree.","POUR PUREE INTO THE GLASS"],
    ["ice","ICE CUBES","GLASS","08 / THE CHILL","Add a handful of ice.","Fill your glass with ice cubes.","ICE HELPS KEEP THE LAYERS DISTINCT.","DROP ICE INTO THE GLASS"],
    ["milk","120ml MILK","GLASS","09 / CREAMY LAYER","Pour in the milk.","Add 120ml chilled milk over the strawberry layer and ice.","LAYER TIP · Pour slowly over the back of a spoon.","ADD MILK TO THE GLASS"],
-   ["pour","POUR MATCHA","GLASS","10 / THE GREEN TOP","Finish with your matcha.","Slowly pour your whisked matcha over the milk for a pretty layered finish.","STRAWBERRY MATCHA · 4g matcha + 60ml water + 30ml homemade strawberry puree + 120ml milk.","POUR MATCHA ON TOP"]
+   ["pour","POUR MATCHA","GLASS","10 / THE GREEN TOP","Finish with your matcha.","Slowly pour your whisked matcha over the milk for a pretty layered finish.","STRAWBERRY MATCHA · 4g matcha + 60ml water + 30ml homemade strawberry puree + 120ml milk.","POUR MATCHA ON TOP"],
+   ["garnish","2 STRAWBERRY SLICES","GLASS","11 / THE GARNISH","Make it pretty!","Add two fresh strawberry slices to the rim/top of your drink. Watch them appear on your glass.","FRESH FRUIT FINISH · Strawberry slices make the drink look as good as it tastes.","ADD STRAWBERRY SLICES TO THE GLASS"]
   ]},
   mango:{name:"Mango Matcha",steps:[
    ["matcha","4g MATCHA","BOWL","01 / THE POWDER","Start with the green.","Add 4g matcha to your bowl.","4g MATCHA + 60ml WATER.","DROP MATCHA INTO THE BOWL"],
@@ -126,22 +127,51 @@ updatePrices(); renderCart();
    ["cola","150ml DIET COLA","GLASS","05 / THE FIZZ","Pour the Diet Coke.","Slowly add 150ml chilled Diet Coke. Pour gently to preserve carbonation.","FIZZ TIP · Pour slowly down the side of the glass.","ADD DIET COLA TO GLASS"],
    ["pour","POUR MATCHA","GLASS","06 / THE GREEN SWIRL","Top with matcha.","Slowly pour your cooled matcha base over the cola. Enjoy the dramatic swirl!","DIET COKE MATCHA · 4g matcha + 50ml water + ice + 150ml Diet Coke.","POUR MATCHA INTO THE GLASS"]
   ]},
-  tiramisu:{name:"Tiramisu Hot Chocolate",steps:[
-   ["cocoa","15g COCOA","BOWL","01 / THE COCOA","Chocolate is calling.","Add 15g cocoa powder to your bowl.","CHOCOLATE BASE · 15g cocoa + 20g chopped chocolate.","ADD COCOA TO THE BOWL"],
-   ["chocolate","20g CHOCOLATE","BOWL","02 / THE CHOCOLATE","Make it extra chocolatey.","Add 20g finely chopped chocolate.","CHOP SMALL SO IT MELTS EVENLY.","ADD CHOCOLATE TO THE BOWL"],
-   ["stove","TURN ON GAS","STOVE","03 / THE STOVE","Warm up the saucepan.","Drag the burner to the stove. Use low heat and stay nearby.","KITCHEN SAFETY · Never leave a lit gas stove unattended.","TURN ON THE GAS STOVE"],
-   ["warmmilk","200ml MILK","STOVE","04 / WARM THE MILK","Heat gently.","Add 200ml milk to a saucepan. Warm on low, stirring until steaming gently; do not boil.","LOW HEAT · Turn off the flame before moving the pan.","ADD MILK TO THE SAUCEPAN"],
-   ["hotmilk","POUR HOT MILK","BOWL","05 / MELT & MIX","Make your hot chocolate.","Carefully pour the warm milk into the cocoa and chocolate. Stir until smooth.","WHISK OR STIR UNTIL THE CHOCOLATE MELTS.","POUR MILK INTO THE BOWL"],
-   ["espresso","30ml ESPRESSO","BOWL","06 / TIRAMISU NOTE","Add a coffee kick.","Stir in 30ml espresso or strong coffee.","COFFEE + COCOA = TIRAMISU-INSPIRED FLAVOUR.","ADD ESPRESSO TO THE BOWL"],
-   ["pour","POUR HOT CHOCOLATE","GLASS","07 / SERVE IT","Pour into your favourite mug.","Transfer your hot chocolate to a heat-safe mug.","TOPPING IDEA · Finish with whipped cream and a dusting of cocoa.","POUR INTO YOUR MUG"],
-   ["cream","WHIPPED CREAM","GLASS","08 / THE CLOUD","Add the finishing touch.","Top with a swirl of whipped cream. Dust with a little cocoa if you like.","TIRAMISU HOT CHOCOLATE · 15g cocoa + 20g chocolate + 200ml milk + 30ml espresso."]
+  hotchoc:{name:"Hot Chocolate Matcha",steps:[
+   ["matcha","4g MATCHA","BOWL","01 / THE MATCHA","Start with your green base.","Add 4g matcha to your whisking bowl.","4g matcha + 50ml warm water.","DROP MATCHA INTO THE BOWL"],
+   ["water","50ml WATER","BOWL","02 / THE WATER","Make a concentrated matcha base.","Add 50ml water at around 70–80°C.","WHISK UNTIL SMOOTH.","ADD WATER TO THE BOWL"],
+   ["whisk","BAMBOO WHISK","BOWL","03 / WHISK","Whisk your green goodness.","Whisk briskly in a W motion until smooth and lightly foamy.","SIFT FIRST FOR A SILKY BASE.","DRAG WHISK TO THE BOWL"],
+   ["cocoa","10g COCOA","BOWL","04 / COCOA","Bring on the chocolate.","Add 10g cocoa powder to a separate cup.","CHOCOLATE BASE · 10g cocoa + 15g chocolate.","ADD COCOA TO THE CUP"],
+   ["chocolate","15g CHOCOLATE","BOWL","05 / CHOCOLATE","Make it extra rich.","Add 15g finely chopped chocolate.","SMALL PIECES MELT MORE EASILY.","ADD CHOCOLATE TO THE CUP"],
+   ["stove","TURN ON GAS","STOVE","06 / THE STOVE","Warm the milk gently.","Drag the burner to the stove. Use low heat and stay nearby.","KITCHEN SAFETY · Never leave a gas stove unattended.","TURN ON THE GAS STOVE"],
+   ["warmmilk","180ml MILK","STOVE","07 / WARM THE MILK","Heat, don't boil.","Add 180ml milk to a saucepan and warm gently while stirring. Turn off the flame.","LOW HEAT · Ask for help if needed.","ADD MILK TO THE SAUCEPAN"],
+   ["hotmilk","POUR WARM MILK","BOWL","08 / MELT","Make the chocolate silky.","Carefully pour warm milk into the cocoa and chocolate. Stir until smooth.","HOT CHOCOLATE BASE READY.","POUR MILK INTO THE CHOCOLATE CUP"],
+   ["pour","POUR MATCHA","GLASS","09 / THE MATCHA SWIRL","Bring green and chocolate together.","Pour your whisked matcha into the hot chocolate. Stir gently or leave a green swirl.","HOT CHOCOLATE MATCHA · 4g matcha + 50ml water + 10g cocoa + 15g chocolate + 180ml milk.","POUR MATCHA INTO YOUR MUG"],
+   ["mallows","MARSHMALLOWS","GLASS","10 / THE MARSHMALLOWS","Little clouds on top!","Add 4–5 mini marshmallows to the top of your hot chocolate matcha.","TOPPING IDEA · Toasted marshmallows are optional; only toast them safely away from the game/device.","ADD MARSHMALLOWS TO YOUR MUG"]
+  ]},
+  tiramisu:{name:"Tiramisu Matcha",steps:[
+   ["matcha","4g MATCHA","BOWL","01 / THE MATCHA","Start with your green base.","Add 4g matcha to your whisking bowl.","4g matcha + 50ml warm water.","DROP MATCHA INTO THE BOWL"],
+   ["water","50ml WATER","BOWL","02 / THE WATER","Make a concentrated base.","Add 50ml warm water (70–80°C).","WHISK UNTIL SMOOTH.","ADD WATER TO THE BOWL"],
+   ["whisk","BAMBOO WHISK","BOWL","03 / WHISK","Whisk until silky.","Whisk in a W motion until smooth and lightly foamy.","SIFT FIRST FOR A SILKY BASE.","DRAG WHISK TO THE BOWL"],
+   ["espresso","30ml ESPRESSO","GLASS","04 / COFFEE NOTE","A little coffee moment.","Add 30ml cooled espresso or strong coffee to your serving glass.","TIRAMISU NOTE · Coffee balances the creamy topping.","ADD ESPRESSO TO THE GLASS"],
+   ["ice","ICE CUBES","GLASS","05 / THE CHILL","Add a little ice.","Add a few ice cubes if you want this served cold.","SKIP ICE FOR A WARMER VERSION.","DROP ICE INTO THE GLASS"],
+   ["milk","100ml MILK","GLASS","06 / CREAMY LAYER","Add your milk.","Pour in 100ml chilled milk.","POUR SLOWLY FOR LAYERS.","ADD MILK TO THE GLASS"],
+   ["pour","POUR MATCHA","GLASS","07 / THE GREEN","Add the matcha layer.","Slowly pour your whisked matcha into the glass.","MATCHA + COFFEE + MILK.","POUR MATCHA INTO THE GLASS"],
+   ["cream","MASCARPONE CREAM","GLASS","08 / TIRAMISU CLOUD","Finish with a creamy cloud.","Add a spoonful of lightly sweetened mascarpone cream or whipped cream.","TOP WITH A DUSTING OF COCOA.","ADD CREAM ON TOP"],
+   ["cocoa","COCOA DUSTING","GLASS","09 / THE FINISH","A little cocoa on top.","Dust the cream with cocoa powder and enjoy.","TIRAMISU MATCHA · 4g matcha + 50ml water + 30ml espresso + 100ml milk + cream + cocoa.","DUST COCOA ON TOP"]
   ]}
  };
  const state={recipe:"iced",done:[]};
+ const artMap={matcha:"🥣",water:"💧",whisk:"🎋",pour:"🍵",ice:"🧊",milk:"🥛",stove:"🔥",warmmilk:"🥛",hotmilk:"🥛",strawberry:"🍓",berries:"🍓 🍓 🍓 🍓",sugar:"🍯",blend:"🌀",puree:"🍓",mango:"🥭",cola:"🥤",cocoa:"🍫",chocolate:"🍫",espresso:"☕",cream:"🍦",mallows:"🍡",garnish:"🍓"};
  const ingredientMeta={
-  matcha:["🥣","matcha-art"],water:["💧","water-art"],whisk:["🎋","whisk-art"],pour:["🫗","pour-art"],ice:["🧊","ice-art"],milk:["🥛","milk-art"],stove:["🔥","stove-art"],warmmilk:["🥛","pan-art"],strawberry:["🍓","strawberry-whole"],berries:["🍓","strawberry-whole"],sugar:["🥄","sugar-art"],blend:["🌀","blender-action"],puree:["🍓","honey-art"],mango:["🥭","honey-art"],cola:["🥤","water-art"],cocoa:["🍫","matcha-art"],chocolate:["🍫","honey-art"],hotmilk:["🥛","pan-art"],espresso:["☕","water-art"],cream:["🍦","honey-art"]
+  matcha:["🥣","matcha-art"],water:["💧","water-art"],whisk:["🎋","whisk-art"],pour:["🫗","pour-art"],ice:["🧊","ice-art"],milk:["🥛","milk-art"],stove:["🔥","stove-art"],warmmilk:["🥛","pan-art"],strawberry:["🍓","strawberry-whole"],berries:["🍓","strawberry-whole"],sugar:["🥄","sugar-art"],blend:["🌀","blender-action"],puree:["🍓","honey-art"],mango:["🥭","honey-art"],cola:["🥤","water-art"],cocoa:["🍫","matcha-art"],chocolate:["🍫","honey-art"],hotmilk:["🥛","pan-art"],espresso:["☕","water-art"],cream:["🍦","honey-art"],mallows:["🍡","honey-art"],garnish:["🍓","strawberry-whole"]
  };
  function current(){return recipes[state.recipe].steps[state.done.length]||null}
+ function renderGlassToppings(){
+  const toppings=document.querySelector("#glass-toppings");
+  const pieces=[];
+  if(state.recipe==="strawberry" && state.done.includes("garnish")) pieces.push('<span class="topper berry">🍓</span>','<span class="topper berry">🍓</span>');
+  if(state.recipe==="hotchoc" && state.done.includes("mallows")) pieces.push('<span class="topper mallow">☁️</span>','<span class="topper mallow">☁️</span>','<span class="topper mallow">☁️</span>');
+  if(state.recipe==="tiramisu" && state.done.includes("cream")) pieces.push('<span class="topper cream">🍦</span>');
+  if(state.recipe==="tiramisu" && state.done.includes("cocoa")) pieces.push('<span class="topper">🍫</span>');
+  if(state.recipe==="mango" && state.done.includes("mango")) pieces.push('<span class="topper">🥭</span>');
+  toppings.innerHTML=pieces.join("");
+  glass.classList.toggle("has-strawberry",state.recipe==="strawberry" && state.done.includes("puree"));
+  glass.classList.toggle("has-hotchoc",state.recipe==="hotchoc" && state.done.includes("hotmilk"));
+  glass.classList.toggle("has-tiramisu",state.recipe==="tiramisu" && state.done.includes("espresso"));
+  glass.classList.toggle("has-mango",state.recipe==="mango" && state.done.includes("mango"));
+  glass.classList.toggle("has-dietcoke",state.recipe==="dietcoke" && state.done.includes("cola"));
+ }
  function render(){
   const steps=recipes[state.recipe].steps,s=current(),idx=state.done.length;
   tray.innerHTML="";
@@ -160,11 +190,15 @@ updatePrices(); renderCart();
    tip.textContent="YOU DID IT · A little practice makes your perfect cup.";
    hint.textContent="RECIPE COMPLETE";label.textContent="100% COMPLETE";progress.style.width="100%";
    summary.textContent=recipes[state.recipe].name.toUpperCase()+" · MADE BY YOU ✳";
+   document.querySelector("#added-ingredient-art").innerHTML=state.done.map(id=>`<span class="art-piece">${artMap[id]||"✳"}</span>`).join("");
+   renderGlassToppings();
    stove.classList.remove("visible","on");return;
   }
   kicker.textContent=s[3];title.textContent=s[4];desc.textContent=s[5];tip.textContent=s[6];hint.textContent=s[7];
   label.textContent=`STEP ${idx+1} OF ${steps.length}`;progress.style.width=`${idx/steps.length*100}%`;
   summary.textContent=`${recipes[state.recipe].name.toUpperCase()} · IN THE MAKING`;
+  const art=document.querySelector("#added-ingredient-art");
+  art.innerHTML=state.done.map(id=>`<span class="art-piece">${artMap[id]||"✳"}</span>`).join("");
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
   blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));
@@ -176,6 +210,7 @@ updatePrices(); renderCart();
   glass.classList.toggle("has-matcha",state.done.includes("pour")||state.done.includes("milk")||state.done.includes("cola"));
   glass.classList.toggle("has-ice",state.done.includes("ice"));
   glass.classList.toggle("has-milk",state.done.includes("milk")||state.done.includes("warmmilk")||state.done.includes("hotmilk"));
+  renderGlassToppings();
  }
  function add(id,targetName=null){
   const s=current();if(!s)return;

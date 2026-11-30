@@ -216,3 +216,44 @@
 .ingredient-art.sugar-art:before{content:"🥄";display:block;font-size:30px}
 .ingredient-art.sugar-art i{display:none}
 @media(max-width:760px){.temperature-lab{padding-top:65px;padding-bottom:65px}.temperature-copy h2{font-size:48px!important}.temperature-hindi{font-size:17px!important}.blender-graphic{transform:translateX(-50%) scale(.82);transform-origin:bottom center}}
+
+/* Final editorial typography scale — intentionally restrained */
+.temperature-lab .temperature-copy h2{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(38px,4.1vw,54px)!important;
+  line-height:1.06!important;
+  letter-spacing:-1.1px!important;
+  font-weight:400!important;
+  max-width:540px;
+}
+.temperature-lab .temperature-hindi{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.5!important}
+.temperature-lab .temperature-description{font-size:13px!important;line-height:1.75!important;max-width:470px}
+.temperature-lab .temperature-panel{min-height:300px!important}
+.temperature-lab .temperature-reading{font-size:clamp(78px,8vw,112px)!important}
+.temperature-lab .temperature-status{font-size:clamp(19px,2vw,25px)!important}
+.temperature-lab .temperature-panel p{font-size:12px!important}
+.added-ingredient-art{position:absolute;inset:8% 8% 25%;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.added-ingredient-art .art-piece{font-size:clamp(25px,4vw,44px);filter:drop-shadow(0 4px 2px #174b3630);animation:ingredient-pop .35s ease-out;transform-origin:center}
+@keyframes ingredient-pop{from{opacity:0;transform:translateY(12px) scale(.65)}to{opacity:1;transform:translateY(0) scale(1)}}
+.recipe-tab{border-radius:2px}
+.recipe-tab.active{background:#174b36;color:#f6ebdd}
+.ingredient-art{transition:transform .2s}
+.ingredient:hover .ingredient-art{transform:translateY(-3px) scale(1.08)}
+@media(max-width:760px){.temperature-lab .temperature-copy h2{font-size:39px!important}.temperature-lab .temperature-panel{min-height:260px!important}}
+
+
+/* Ingredients become visible INSIDE the drink, not as floating labels */
+.glass-graphic{overflow:visible}
+.glass-liquid{z-index:1}
+.glass-ice{z-index:3}
+.glass-toppings{position:absolute;z-index:5;left:8%;right:8%;top:5%;height:42%;display:flex;align-items:flex-start;justify-content:center;gap:3px;flex-wrap:wrap;pointer-events:none}
+.glass-toppings .topper{font-size:23px;line-height:1;filter:drop-shadow(0 2px 1px #173c2c45);animation:topper-in .3s ease-out}
+.glass-toppings .topper.cream{font-size:31px;filter:drop-shadow(0 2px 2px #49352c55)}
+.glass-toppings .topper.mallow{font-size:20px;background:#fff8ec;border:1px solid #e8dcca;border-radius:7px;padding:2px 4px}
+.glass-toppings .topper.berry{font-size:25px}
+.glass-graphic.has-strawberry .glass-liquid{background:linear-gradient(to top,#df7180 0 25%,#f3dce0 25% 57%,#9bb45d 57% 100%)!important}
+.glass-graphic.has-hotchoc .glass-liquid{background:linear-gradient(to top,#6a3b2d 0 65%,#7eaa55 65% 100%)!important}
+.glass-graphic.has-tiramisu .glass-liquid{background:linear-gradient(to top,#7c4b37 0 22%,#efe2ce 22% 48%,#9bb45d 48% 100%)!important}
+.glass-graphic.has-mango .glass-liquid{background:linear-gradient(to top,#e7a83e 0 25%,#f5e6bd 25% 58%,#9bb45d 58% 100%)!important}
+.glass-graphic.has-dietcoke .glass-liquid{background:linear-gradient(to top,#3b3029 0 58%,#8ba75a 58% 100%)!important}
+@keyframes topper-in{from{opacity:0;transform:translateY(-10px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
