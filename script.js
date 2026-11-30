@@ -159,23 +159,38 @@ updatePrices(); renderCart();
  function current(){return recipes[state.recipe].steps[state.done.length]||null}
  function renderGlassToppings(){
   const toppings=document.querySelector("#glass-toppings");
+  const done=state.done;
   const pieces=[];
-  if(state.recipe==="strawberry" && state.done.includes("puree")) pieces.push('<span class="topper berry">🍓</span>','<span class="topper berry">🍓</span>');
-  if(state.recipe==="strawberry" && state.done.includes("garnish")) pieces.push('<span class="topper berry">🍓</span>','<span class="topper berry">🍓</span>');
-  if(state.recipe==="mango" && state.done.includes("mango")) pieces.push('<span class="topper mango-piece">🥭</span>','<span class="topper mango-piece">🥭</span>','<span class="topper mango-piece">🥭</span>');
-  if(state.recipe==="hotchoc" && state.done.includes("mallows")) pieces.push('<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>');
-  if(state.recipe==="tiramisu" && state.done.includes("cream")) pieces.push('<span class="topper cream">🍦</span>');
-  if(state.recipe==="tiramisu" && state.done.includes("cocoa")) pieces.push('<span class="topper">🍫</span>');
+  if(state.recipe==="strawberry" && done.includes("puree")) pieces.push('<span class="topper berry">🍓</span>','<span class="topper berry">🍓</span>');
+  if(state.recipe==="strawberry" && done.includes("garnish")) pieces.push('<span class="topper berry garnish">🍓</span>','<span class="topper berry garnish">🍓</span>');
+  if(state.recipe==="mango" && done.includes("mango")) pieces.push('<span class="topper mango-piece">🥭</span>','<span class="topper mango-piece">🥭</span>');
+  if(state.recipe==="hotchoc" && done.includes("mallows")) pieces.push('<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>','<span class="topper mallow">☁</span>');
+  if(state.recipe==="tiramisu" && done.includes("cream")) pieces.push('<span class="topper cream">〰</span><span class="topper cream">〰</span>');
+  if(state.recipe==="tiramisu" && done.includes("cocoa")) pieces.push('<span class="topper cocoa-dust">✳ ✳ ✳</span>');
   toppings.innerHTML=pieces.join("");
-  glass.classList.toggle("has-strawberry",state.recipe==="strawberry" && state.done.includes("puree"));
-  glass.classList.toggle("has-mango",state.recipe==="mango" && state.done.includes("mango"));
-  glass.classList.toggle("has-hotchoc",state.recipe==="hotchoc" && state.done.includes("hotmilk"));
-  glass.classList.toggle("has-tiramisu",state.recipe==="tiramisu" && state.done.includes("espresso"));
-  glass.classList.toggle("has-dietcoke",state.recipe==="dietcoke" && state.done.includes("cola"));
-  glass.classList.toggle("has-warm",state.recipe==="warm" && state.done.includes("milk"));
-  glass.classList.toggle("has-matcha",state.done.includes("pour"));
+  const toggle=(name,on)=>glass.classList.toggle(name,on);
+  toggle("has-strawberry",state.recipe==="strawberry" && done.includes("puree"));
+  toggle("has-mango",state.recipe==="mango" && done.includes("mango"));
+  toggle("has-hotchoc",state.recipe==="hotchoc" && done.includes("hotmilk"));
+  toggle("has-tiramisu",state.recipe==="tiramisu" && done.includes("espresso"));
+  toggle("has-dietcoke",state.recipe==="dietcoke" && done.includes("cola"));
+  toggle("has-warm",state.recipe==="warm" && done.includes("milk"));
+  toggle("has-matcha",done.includes("pour"));
+  toggle("has-milk",done.includes("milk") || done.includes("warmmilk") || done.includes("hotmilk"));
+  toggle("has-ice",done.includes("ice"));
+  toggle("has-cream",state.recipe==="tiramisu" && done.includes("cream"));
   const can=document.querySelector("#cola-can");
-  if(can){can.classList.toggle("visible",state.recipe==="dietcoke" && !state.done.includes("cola") && current()?.[0]==="cola");can.classList.toggle("poured",state.recipe==="dietcoke" && state.done.includes("cola"));}
+  if(can){
+    const show=state.recipe==="dietcoke" && (current()?.[0]==="cola" || done.includes("cola"));
+    can.classList.toggle("visible",show);
+    can.classList.toggle("poured",state.recipe==="dietcoke" && done.includes("cola"));
+  }
+  const blender=document.querySelector("#blender-graphic");
+  if(blender){
+    const fruit=state.recipe==="strawberry"?"🍓 🍓 🍓 🍓":state.recipe==="mango"?"🥭 🥭 🥭":"";
+    const fruitEl=blender.querySelector(".blender-fruit");
+    if(fruitEl) fruitEl.textContent=fruit;
+  }
  }
  function render(){
   const steps=recipes[state.recipe].steps,s=current(),idx=state.done.length;
