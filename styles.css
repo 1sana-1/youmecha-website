@@ -177,3 +177,42 @@
 .temperature-status{font:clamp(22px,3vw,34px) Georgia,serif;color:#f0a0ae;margin-bottom:12px}
 .temperature-panel p{font-size:14px;line-height:1.7;color:#e2eee4;margin:0 auto;max-width:420px}
 @media(max-width:760px){.temperature-lab{grid-template-columns:1fr;gap:35px;padding:75px 7%}.temperature-panel{min-height:310px;padding:35px 8%}.temperature-copy h2{font-size:60px}.temperature-description{font-size:14px}}
+
+
+/* Editorial temperature feature: refined serif, smaller scale, Youmecha palette */
+.temperature-lab{background:#174b36!important;color:#f6ebdd!important;grid-template-columns:1fr 1fr;gap:6%;padding-top:78px;padding-bottom:78px}
+.temperature-copy .eyebrow{color:#d9ed77;font-size:10px;letter-spacing:2.5px}
+.temperature-copy h2{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(46px,5.1vw,68px)!important;line-height:1.02!important;letter-spacing:-1.8px!important;font-weight:400!important;margin:14px 0 0!important}
+.temperature-copy h2 em{color:#f0a0ae;font-weight:400}
+.temperature-hindi{font-size:clamp(17px,1.55vw,21px)!important;color:#f0a0ae!important;margin:20px 0!important;letter-spacing:.1px}
+.temperature-description{max-width:510px;font-size:14px!important;line-height:1.85!important;color:#f6ebdd!important;opacity:.9}
+.temperature-panel{min-height:340px;border-color:#88aa97!important;outline-color:#88aa97!important;padding:34px 7%!important}
+.temperature-reading{font-size:clamp(86px,10vw,132px)!important;color:#f6ebdd!important;font-weight:400!important}
+.temperature-reading small{font-size:27px!important}
+#temperature-slider{accent-color:#f0a0ae!important;margin:32px 0 25px!important}
+.temperature-status{font-size:clamp(21px,2.5vw,30px)!important;color:#f0a0ae!important}
+.temperature-panel p{font-size:13px!important;color:#f6ebdd!important}
+
+/* Strawberry prep station: fruit first, then blend, then pour */
+.blender-graphic{display:none;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:150px;height:150px;z-index:4}
+.blender-graphic.visible{display:block}
+.blender-fruit{position:absolute;z-index:3;left:17px;right:17px;top:0;text-align:center;font-size:25px;letter-spacing:-7px;transition:.25s}
+.blender-jar{position:absolute;left:36px;top:27px;width:78px;height:82px;border:4px solid #a9c6b3;border-top:0;border-radius:8px 8px 18px 18px;background:linear-gradient(90deg,#ffffffaa,#d8eadb66,#ffffff99);box-shadow:inset 5px 0 8px #fff9}
+.blender-jar:after{content:"";position:absolute;bottom:0;left:0;right:0;height:0;background:#e76d79;border-radius:0 0 13px 13px;transition:height .35s}
+.blender-graphic.filled .blender-jar:after{height:46%}
+.blender-graphic.blending .blender-jar:after{height:75%;background:linear-gradient(#f3a0a4,#d94e61);animation:puree-swirl .5s infinite alternate}
+.blender-base{position:absolute;left:28px;top:103px;width:94px;height:26px;background:#174b36;border-radius:7px 7px 12px 12px}
+.blender-base:before{content:"";position:absolute;left:40px;top:7px;width:14px;height:10px;border-radius:50%;background:#f6ebdd}
+.blender-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font:8px var(--mono);letter-spacing:1px;color:#174b36}
+@keyframes puree-swirl{from{filter:saturate(.9)}to{filter:saturate(1.4)}}
+.ingredient.current-ingredient{outline:2px solid var(--red);outline-offset:2px;transform:translateY(-4px);box-shadow:0 8px 18px #174b3620}
+.ingredient.current-ingredient .ingredient-art{transform:scale(1.15)}
+.ingredient-art.strawberry-whole{font-size:34px;line-height:1.2;display:block;margin:0 auto 6px;width:auto;height:auto}
+.ingredient-art.strawberry-whole:before{content:"🍓🍓";display:block;letter-spacing:-8px}
+.ingredient-art.strawberry-whole i{display:none}
+.ingredient-art.blender-action{font-size:29px;line-height:1.2;display:block;margin:0 auto 6px;width:auto;height:auto}
+.ingredient-art.blender-action:before{content:"🌀";display:block}
+.ingredient-art.blender-action i{display:none}
+.ingredient-art.sugar-art:before{content:"🥄";display:block;font-size:30px}
+.ingredient-art.sugar-art i{display:none}
+@media(max-width:760px){.temperature-lab{padding-top:65px;padding-bottom:65px}.temperature-copy h2{font-size:48px!important}.temperature-hindi{font-size:17px!important}.blender-graphic{transform:translateX(-50%) scale(.82);transform-origin:bottom center}}

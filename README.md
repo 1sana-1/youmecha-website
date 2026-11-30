@@ -50,3 +50,8 @@ Customer support: youmeandcha@gmail.com | +91 93254 03544 | Monday–Saturday, 1
 
 ## Play Lab recipes
 The Play Lab includes Classic Iced Matcha, Warm Matcha (with a gas-stove milk-warming step), Strawberry Matcha, Mango Matcha, Diet Coke Matcha, and Tiramisu Hot Chocolate. Recipe quantities are suggested starting points; adjust to taste and follow safe kitchen practices. The stove interaction is a visual learning step, not a substitute for adult supervision or safe cooking practices.
+
+
+## Latest Play Lab and design update
+- Temperature feature uses a smaller editorial serif heading, Youmecha bottle-green/cream/cherry palette, and the Hindi line: घास जैसा लगता है? गलत बना है.
+- Strawberry Matcha now has a playable prep sequence: add four whole strawberries to the blender, optionally add sweetener, blend into puree, pour the puree into the glass, then finish the layered drink.

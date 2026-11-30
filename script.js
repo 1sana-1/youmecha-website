@@ -74,7 +74,7 @@ updatePrices(); renderCart();
 /* Youmecha Play Lab — choose a recipe, drag each illustrated ingredient to its station. */
 (() => {
  const tray=document.querySelector("#ingredient-tray"); if(!tray)return;
- const bowl=document.querySelector("#bowl-graphic"), glass=document.querySelector("#glass-graphic"), stove=document.querySelector("#stove-graphic");
+ const bowl=document.querySelector("#bowl-graphic"), glass=document.querySelector("#glass-graphic"), stove=document.querySelector("#stove-graphic"), blender=document.querySelector("#blender-graphic");
  const title=document.querySelector("#game-title"), desc=document.querySelector("#game-description"), tip=document.querySelector("#game-tip");
  const kicker=document.querySelector("#game-kicker"), hint=document.querySelector("#drop-hint"), feedback=document.querySelector("#game-feedback");
  const progress=document.querySelector("#game-progress-fill"), label=document.querySelector("#game-step-label"), summary=document.querySelector("#recipe-summary");
@@ -100,11 +100,14 @@ updatePrices(); renderCart();
   strawberry:{name:"Strawberry Matcha",steps:[
    ["matcha","4g MATCHA","BOWL","01 / THE POWDER","Start with the green.","Add 4g matcha to your bowl.","4g MATCHA + 60ml WATER.","DROP MATCHA INTO THE BOWL"],
    ["water","60ml WATER","BOWL","02 / THE WATER","Make your matcha base.","Add 60ml warm water (70–80°C).","WHISKABLE MATCHA BASE.","ADD WATER TO THE BOWL"],
-   ["whisk","BAMBOO WHISK","BOWL","03 / WHISK IT","Whisk until silky.","Whisk in a W motion until smooth and foamy.","SIFT FIRST FOR A SMOOTHER BASE.","DRAG WHISK TO THE BOWL"],
-   ["strawberry","30ml STRAWBERRY PUREE","GLASS","04 / BERRY LAYER","Add the berry goodness.","Spoon 30ml strawberry puree into the bottom of your glass.","FRUITY BASE · 30ml strawberry puree.","ADD STRAWBERRY PUREE TO GLASS"],
-   ["ice","ICE CUBES","GLASS","05 / THE CHILL","Add a handful of ice.","Fill your glass with ice cubes.","ICE HELPS KEEP THE LAYERS DISTINCT.","DROP ICE INTO THE GLASS"],
-   ["milk","120ml MILK","GLASS","06 / CREAMY LAYER","Pour in the milk.","Add 120ml chilled milk over the strawberry layer and ice.","LAYER TIP · Pour slowly over the back of a spoon.","ADD MILK TO THE GLASS"],
-   ["pour","POUR MATCHA","GLASS","07 / THE GREEN TOP","Finish with matcha.","Slowly pour your whisked matcha over the milk for a pretty layered finish.","STRAWBERRY MATCHA · 4g matcha + 60ml water + 30ml puree + 120ml milk.","POUR MATCHA ON TOP"]
+   ["whisk","BAMBOO WHISK","BOWL","03 / WHISK IT","Whisk until smooth.","Whisk in a W motion until no dry clumps remain.","SIFT FIRST FOR A SMOOTH BASE.","DRAG WHISK TO THE BOWL"],
+   ["berries","4 FRESH STRAWBERRIES","BLENDER","04 / THE BERRIES","Pick your berries!","Drag four whole strawberries into the blender jar. Use fresh, washed and hulled berries.","PUREE PREP · 4 medium strawberries make a fruity base.","DROP WHOLE STRAWBERRIES INTO THE BLENDER"],
+   ["sugar","1 TSP SWEETENER","BLENDER","05 / A LITTLE SWEET","Your call, sweet tooth.","Add 1 teaspoon of honey, sugar or syrup if your berries need a little sweetness. This step is optional.","TASTE YOUR BERRIES FIRST — ripe strawberries may need no added sweetener.","ADD OPTIONAL SWEETENER TO THE BLENDER"],
+   ["blend","BLEND THE BERRIES","BLENDER","06 / BLEND IT","Make your own strawberry puree.","Press the blender button and watch the whole berries turn into a puree. In a real kitchen, blend until smooth.","PUREE TIP · A splash of water can help the blender move; use only if needed.","PRESS BLEND TO MAKE PUREE"],
+   ["puree","30ml STRAWBERRY PUREE","GLASS","07 / THE PINK BASE","Pour your homemade puree.","Pour about 30ml of your fresh strawberry puree into the bottom of your glass.","FRUITY BASE · 30ml homemade strawberry puree.","POUR PUREE INTO THE GLASS"],
+   ["ice","ICE CUBES","GLASS","08 / THE CHILL","Add a handful of ice.","Fill your glass with ice cubes.","ICE HELPS KEEP THE LAYERS DISTINCT.","DROP ICE INTO THE GLASS"],
+   ["milk","120ml MILK","GLASS","09 / CREAMY LAYER","Pour in the milk.","Add 120ml chilled milk over the strawberry layer and ice.","LAYER TIP · Pour slowly over the back of a spoon.","ADD MILK TO THE GLASS"],
+   ["pour","POUR MATCHA","GLASS","10 / THE GREEN TOP","Finish with your matcha.","Slowly pour your whisked matcha over the milk for a pretty layered finish.","STRAWBERRY MATCHA · 4g matcha + 60ml water + 30ml homemade strawberry puree + 120ml milk.","POUR MATCHA ON TOP"]
   ]},
   mango:{name:"Mango Matcha",steps:[
    ["matcha","4g MATCHA","BOWL","01 / THE POWDER","Start with the green.","Add 4g matcha to your bowl.","4g MATCHA + 60ml WATER.","DROP MATCHA INTO THE BOWL"],
@@ -136,7 +139,7 @@ updatePrices(); renderCart();
  };
  const state={recipe:"iced",done:[]};
  const ingredientMeta={
-  matcha:["🥣","matcha-art"],water:["💧","water-art"],whisk:["🎋","whisk-art"],pour:["🫗","pour-art"],ice:["🧊","ice-art"],milk:["🥛","milk-art"],stove:["🔥","stove-art"],warmmilk:["🥛","pan-art"],strawberry:["🍓","honey-art"],mango:["🥭","honey-art"],cola:["🥤","water-art"],cocoa:["🍫","matcha-art"],chocolate:["🍫","honey-art"],hotmilk:["🥛","pan-art"],espresso:["☕","water-art"],cream:["🍦","honey-art"]
+  matcha:["🥣","matcha-art"],water:["💧","water-art"],whisk:["🎋","whisk-art"],pour:["🫗","pour-art"],ice:["🧊","ice-art"],milk:["🥛","milk-art"],stove:["🔥","stove-art"],warmmilk:["🥛","pan-art"],strawberry:["🍓","strawberry-whole"],berries:["🍓","strawberry-whole"],sugar:["🥄","sugar-art"],blend:["🌀","blender-action"],puree:["🍓","honey-art"],mango:["🥭","honey-art"],cola:["🥤","water-art"],cocoa:["🍫","matcha-art"],chocolate:["🍫","honey-art"],hotmilk:["🥛","pan-art"],espresso:["☕","water-art"],cream:["🍦","honey-art"]
  };
  function current(){return recipes[state.recipe].steps[state.done.length]||null}
  function render(){
@@ -164,6 +167,9 @@ updatePrices(); renderCart();
   summary.textContent=`${recipes[state.recipe].name.toUpperCase()} · IN THE MAKING`;
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
+  blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));
+  blender.classList.toggle("filled",state.done.includes("berries"));
+  blender.classList.toggle("blending",state.done.includes("blend"));
   bowl.classList.toggle("has-powder",state.done.some(x=>["matcha","cocoa","chocolate"].includes(x)));
   bowl.classList.toggle("has-water",state.done.includes("water"));
   bowl.classList.toggle("is-whisked",state.done.includes("whisk"));
@@ -178,19 +184,19 @@ updatePrices(); renderCart();
    feedback.textContent="Almost! Follow the highlighted ingredient and drop it at the named station ✳";return;
   }
   state.done.push(id);
-  feedback.textContent=id==="stove"?"Flame on! Next, warm your milk gently and stay by the stove.":id==="warmmilk"?"Milk warmed. Turn off the flame before pouring.":id==="whisk"?"Lovely foam! Your base is smooth.":id==="ice"?"Clink! Ice added.":id==="pour"?"Beautiful pour. Keep going!":"Perfect — "+s[1]+" added.";
+  feedback.textContent=id==="blend"?"Whirr! Your strawberries are now a pink puree.":id==="berries"?"Fresh berries in the blender! Add a touch of sweetener if you like.":id==="stove"?"Flame on! Next, warm your milk gently and stay by the stove.":id==="warmmilk"?"Milk warmed. Turn off the flame before pouring.":id==="whisk"?"Lovely foam! Your base is smooth.":id==="ice"?"Clink! Ice added.":id==="pour"?"Beautiful pour. Keep going!":"Perfect — "+s[1]+" added.";
   render();
  }
  tray.addEventListener("dragstart",e=>{const el=e.target.closest(".ingredient");if(el)e.dataTransfer.setData("text/plain",el.dataset.ingredient);});
- [bowl,glass,stove].forEach(target=>{
+ [bowl,glass,stove,blender].forEach(target=>{
   target.addEventListener("dragover",e=>{e.preventDefault();target.classList.add("drag-target")});
   target.addEventListener("dragleave",()=>target.classList.remove("drag-target"));
-  target.addEventListener("drop",e=>{e.preventDefault();target.classList.remove("drag-target");add(e.dataTransfer.getData("text/plain"),target===bowl?"BOWL":target===glass?"GLASS":"STOVE");});
-  target.addEventListener("click",()=>{const s=current();if(s && ((s[2]==="BOWL"&&target===bowl)||(s[2]==="GLASS"&&target===glass)||(s[2]==="STOVE"&&target===stove)))add(s[0],s[2]);});
+  target.addEventListener("drop",e=>{e.preventDefault();target.classList.remove("drag-target");add(e.dataTransfer.getData("text/plain"),target===bowl?"BOWL":target===glass?"GLASS":target===stove?"STOVE":"BLENDER");});
+  target.addEventListener("click",()=>{const s=current();if(s && ((s[2]==="BOWL"&&target===bowl)||(s[2]==="GLASS"&&target===glass)||(s[2]==="STOVE"&&target===stove)||(s[2]==="BLENDER"&&target===blender)))add(s[0],s[2]);});
  });
  tray.addEventListener("click",e=>{const el=e.target.closest(".ingredient");if(el)add(el.dataset.ingredient);});
- recipeButtons.forEach(btn=>btn.addEventListener("click",()=>{state.recipe=btn.dataset.recipe;state.done=[];recipeButtons.forEach(b=>b.classList.toggle("active",b===btn));bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";feedback.textContent="New recipe selected! Follow the illustrated steps.";render();}));
- document.querySelector("#reset-game").addEventListener("click",()=>{state.done=[];bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";feedback.textContent="Fresh start! Let's make it again.";render();});
+ recipeButtons.forEach(btn=>btn.addEventListener("click",()=>{state.recipe=btn.dataset.recipe;state.done=[];recipeButtons.forEach(b=>b.classList.toggle("active",b===btn));bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="New recipe selected! Follow the illustrated steps.";render();}));
+ document.querySelector("#reset-game").addEventListener("click",()=>{state.done=[];bowl.className="bowl-graphic";glass.className="glass-graphic";stove.className="stove-graphic";blender.className="blender-graphic";feedback.textContent="Fresh start! Let's make it again.";render();});
  render();
 })();
 
