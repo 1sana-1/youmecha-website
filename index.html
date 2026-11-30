@@ -104,38 +104,42 @@
       </div>
       <div class="mix-game">
         <div class="mix-game-top">
-          <div><span class="mini-label">FIRST, PICK YOUR MOOD</span><div class="drink-choice" role="group" aria-label="Choose drink temperature">
+          <div><span class="mini-label">CHOOSE YOUR LITTLE RITUAL</span><div class="drink-choice">
             <button class="drink-tab active" data-drink="iced" type="button">🧊 ICED MATCHA</button>
             <button class="drink-tab" data-drink="hot" type="button">☁️ WARM MATCHA</button>
           </div></div>
-          <div class="game-progress"><span id="game-step-label">STEP 1 OF 4</span><div class="progress-track"><i id="game-progress-fill"></i></div></div>
+          <div class="game-progress"><span id="game-step-label">STEP 1 OF 5</span><div class="progress-track"><i id="game-progress-fill"></i></div></div>
         </div>
         <div class="mix-game-body">
           <div class="mix-instructions">
-            <span class="step-kicker" id="game-kicker">THE FOUNDATION</span>
-            <h3 id="game-title">Add your matcha</h3>
-            <p id="game-description">Start with 4g of matcha in your whisking bowl. That's roughly 2 level teaspoons.</p>
-            <p class="ratio-tip" id="game-tip">THE RATIO: 4g matcha + 60ml water makes a smooth, concentrated base.</p>
-            <button class="reset-game" id="reset-game" type="button">↺ START AGAIN</button>
+            <span class="step-kicker" id="game-kicker">01 / THE POWDER</span>
+            <h3 id="game-title">Let's get whisking.</h3>
+            <p id="game-description">Drag 4g of matcha into your little whisking bowl. That's about 2 level teaspoons.</p>
+            <p class="ratio-tip" id="game-tip">THE STARTING RATIO · 4g matcha + 60ml warm water.</p>
+            <div class="recipe-stamp">MADE BY YOU <span>✳</span></div>
+            <button class="reset-game" id="reset-game" type="button">↺ START THIS RECIPE AGAIN</button>
           </div>
           <div class="mix-stage">
-            <div class="stage-spark">✳</div>
-            <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Drop the highlighted ingredient here">
-              <div class="mix-vessel bowl-mode" id="mix-vessel"><span class="vessel-label">WHISK<br>BOWL</span></div>
-              <span class="drop-hint" id="drop-hint">DROP THE MATCHA HERE</span>
+            <div class="stage-scene">
+              <div class="scene-sun">✳</div>
+              <div class="bowl-graphic" id="bowl-graphic"><span class="bowl-powder" id="bowl-powder"></span><span class="bowl-caption">WHISKING<br>BOWL</span></div>
+              <div class="glass-graphic" id="glass-graphic"><span class="glass-liquid" id="glass-liquid"></span><span class="glass-ice" id="glass-ice"></span><span class="glass-caption">YOUR<br>GLASS</span></div>
+              <div class="scene-counter"></div>
+              <div class="drop-hint" id="drop-hint">DROP 4g MATCHA INTO THE BOWL</div>
             </div>
-            <div class="ingredient-tray" id="ingredient-tray" aria-label="Ingredients to add">
-              <div class="ingredient" draggable="true" data-ingredient="matcha"><span>🥣</span><b>4g MATCHA</b><small>drag me ↗</small></div>
-              <div class="ingredient" draggable="true" data-ingredient="water"><span>💧</span><b>60ml WATER</b><small>drag me ↗</small></div>
-              <div class="ingredient" draggable="true" data-ingredient="whisk"><span>🎋</span><b>WHISK</b><small>drag me ↗</small></div>
-              <div class="ingredient" draggable="true" data-ingredient="ice"><span>🧊</span><b>ICE CUBES</b><small>drag me ↗</small></div>
-              <div class="ingredient" draggable="true" data-ingredient="milk"><span>🥛</span><b>150ml MILK</b><small>drag me ↗</small></div>
-              <div class="ingredient" draggable="true" data-ingredient="sweetener"><span>🍯</span><b>SWEETENER</b><small>optional ↗</small></div>
+            <div class="ingredient-tray" id="ingredient-tray">
+              <div class="ingredient" draggable="true" data-ingredient="matcha"><span class="ingredient-art matcha-art"><i></i></span><b>4g MATCHA</b><small>drag into bowl ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="water"><span class="ingredient-art water-art"><i></i></span><b>60ml WATER</b><small>drag into bowl ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="whisk"><span class="ingredient-art whisk-art"><i></i></span><b>WHISK</b><small>drag to whisk ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="ice"><span class="ingredient-art ice-art"><i></i><i></i><i></i></span><b>ICE CUBES</b><small>drag into glass ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="milk"><span class="ingredient-art milk-art"><i></i></span><b>150ml MILK</b><small>drag into glass ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="sweetener"><span class="ingredient-art honey-art"><i></i></span><b>SWEETENER</b><small>optional ↗</small></div>
+              <div class="ingredient" draggable="true" data-ingredient="pour"><span class="ingredient-art pour-art"><i></i></span><b>POUR MATCHA</b><small>into your glass ↗</small></div>
             </div>
-            <p class="game-feedback" id="game-feedback" aria-live="polite">Drag the ingredient into the glass — or tap it if you're on mobile.</p>
+            <p class="game-feedback" id="game-feedback" aria-live="polite">Pick up the 4g matcha card and drop it into the bowl. You can tap it too!</p>
           </div>
         </div>
-        <div class="mix-game-bottom"><span>✳ THE PERFECT STARTING POINT, NOT A STRICT RULEBOOK.</span><span id="recipe-summary">YOUR RECIPE: NOT STARTED YET</span></div>
+        <div class="mix-game-bottom"><span>✳ A LITTLE PLAY, A LOT OF MATCHA KNOW-HOW.</span><span id="recipe-summary">YOUR RECIPE: JUST A DREAM SO FAR</span></div>
       </div>
     </section>
     <section class="closing">

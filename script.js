@@ -90,109 +90,63 @@ $("#menu-toggle").addEventListener("click", () => {
 updatePrices(); renderCart();
 
 
-/* Matcha Play Lab: drag ingredients or tap them to build a recipe. */
-(() => {
-  const steps = ["matcha", "water", "whisk", "finish"];
-  const state = { drink: "iced", done: [], sweet: false };
-  const copy = {
-    matcha: { title:"Add your matcha", kicker:"THE FOUNDATION", description:"Start with 4g of matcha in your whisking bowl. That's roughly 2 level teaspoons.", tip:"THE RATIO: 4g matcha + 60ml water makes a smooth, concentrated base.", hint:"DROP 4G MATCHA HERE", feedback:"Nice! 4g is your matcha starting point." },
-    water: { title:"Add warm water", kicker:"A LITTLE HYDRATION", description:"Add 60ml of warm (not boiling) water. Around 70–80°C helps keep the flavour smooth.", tip:"THE RATIO: 4g matcha : 60ml water. This concentrated base is ready to whisk.", hint:"ADD 60ML WATER", feedback:"Perfect. Warm water helps the powder dissolve smoothly." },
-    whisk: { title:"Whisk it up", kicker:"GET THAT FOAM", description:"Whisk briskly in a W or zig-zag motion until smooth and lightly frothy. No clumps allowed.", tip:"PRO TIP: Sift your matcha first for an even smoother drink.", hint:"WHISK YOUR MATCHA", feedback:"Look at that green goodness. Your matcha base is ready!" },
-    finish: { title:"Make it your mood", kicker:"THE GRAND FINALE", description:"Now build your drink. Add ice for an iced matcha or skip it for a cosy warm one, then add 150ml milk. Sweetener is optional.", tip:"YOUR STARTER RATIO: 4g matcha + 60ml water + 150ml milk. Adjust milk to taste.", hint:"FINISH YOUR DRINK", feedback:"You made it! Screenshot-worthy matcha energy." }
-  };
-  const tray = document.querySelector("#ingredient-tray");
-  if (!tray) return;
-  const zone = document.querySelector("#drop-zone");
-  const title = document.querySelector("#game-title");
-  const desc = document.querySelector("#game-description");
-  const tip = document.querySelector("#game-tip");
-  const kicker = document.querySelector("#game-kicker");
-  const hint = document.querySelector("#drop-hint");
-  const feedback = document.querySelector("#game-feedback");
-  const vessel = document.querySelector("#mix-vessel");
-  const progress = document.querySelector("#game-progress-fill");
-  const stepLabel = document.querySelector("#game-step-label");
-  const summary = document.querySelector("#recipe-summary");
-  const buttons = [...document.querySelectorAll(".drink-tab")];
 
-  function current() {
-    if (!state.done.includes("matcha")) return "matcha";
-    if (!state.done.includes("water")) return "water";
-    if (!state.done.includes("whisk")) return "whisk";
-    return "finish";
+/* Illustrated Play Lab */
+(() => {
+ const tray=document.querySelector("#ingredient-tray"); if(!tray)return;
+ const bowl=document.querySelector("#bowl-graphic"), glass=document.querySelector("#glass-graphic");
+ const title=document.querySelector("#game-title"), desc=document.querySelector("#game-description");
+ const tip=document.querySelector("#game-tip"), kicker=document.querySelector("#game-kicker");
+ const hint=document.querySelector("#drop-hint"), feedback=document.querySelector("#game-feedback");
+ const progress=document.querySelector("#game-progress-fill"), label=document.querySelector("#game-step-label");
+ const summary=document.querySelector("#recipe-summary");
+ const tabs=[...document.querySelectorAll(".drink-tab")];
+ const state={drink:"iced",done:[]};
+ const steps=[
+  {id:"matcha",name:"4g MATCHA",kicker:"01 / THE POWDER",title:"Let's get whisking.",desc:"Drag 4g of matcha into your little whisking bowl. That's about 2 level teaspoons.",tip:"THE STARTING RATIO · 4g matcha + 60ml warm water.",hint:"DROP 4g MATCHA INTO THE BOWL"},
+  {id:"water",name:"60ml WATER",kicker:"02 / THE WATER",title:"A splash of warm water.",desc:"Add 60ml of warm water (around 70–80°C) to the bowl. Not boiling — we want the lovely flavour to shine.",tip:"RATIO CHECK · 4g matcha : 60ml water = a concentrated matcha base.",hint:"ADD 60ml WATER TO THE BOWL"},
+  {id:"whisk",name:"WHISK",kicker:"03 / THE WHISK",title:"Whisk, whisk, whisk!",desc:"Grab your bamboo whisk and whisk in a quick W or zig-zag motion until the matcha looks smooth and lightly foamy.",tip:"PRO TIP · Sift the powder first to help avoid little clumps.",hint:"DRAG THE WHISK TO YOUR BOWL"},
+  {id:"pour",name:"POUR MATCHA",kicker:"04 / THE POUR",title:"Into the glass it goes.",desc:"Your matcha base is ready! Pour it from the bowl into your serving glass. Now choose your finish.",tip:"YOU'VE MADE THE BASE · 4g matcha + 60ml water.",hint:"POUR YOUR MATCHA INTO THE GLASS"}
+ ];
+ function stepIndex(){return state.done.length;}
+ function render(){
+  const i=stepIndex(), s=steps[Math.min(i,3)];
+  kicker.textContent=s.kicker;title.textContent=s.title;desc.textContent=s.desc;tip.textContent=s.tip;hint.textContent=s.hint;
+  label.textContent=`STEP ${Math.min(i+1,5)} OF 5`;progress.style.width=`${Math.min(i/5*100,100)}%`;
+  tray.querySelectorAll(".ingredient").forEach(el=>{el.classList.toggle("used",state.done.includes(el.dataset.ingredient));});
+  if(state.done.includes("matcha"))bowl.classList.add("has-powder");
+  if(state.done.includes("water"))bowl.classList.add("has-water");
+  if(state.done.includes("whisk"))bowl.classList.add("is-whisked");
+  if(state.done.includes("pour")){glass.classList.add("has-matcha");}
+  const finishing=state.done.includes("pour");
+  const required=state.drink==="iced"?["ice","milk"]:["milk"];
+  const missing=required.filter(x=>!state.done.includes(x));
+  if(finishing){
+   title.textContent=missing.length?(state.drink==="iced"?"Ice, ice baby.":"Add your milk moment."):"Your matcha masterpiece!";
+   kicker.textContent="05 / THE FINISH";desc.textContent=missing.length?(missing[0]==="ice"?"Drop a few illustrated ice cubes into your glass.":"Add 150ml of your favourite milk to finish your drink."):"You did it! Add a little sweetener if you like, then enjoy your homemade matcha.";
+   tip.textContent=state.drink==="iced"?"ICED RATIO · 4g matcha + 60ml water + ice + 150ml milk.":"WARM RATIO · 4g matcha + 60ml water + 150ml warm milk.";
+   hint.textContent=missing.length?`DROP ${missing[0]==="ice"?"ICE CUBES":"150ml MILK"} INTO THE GLASS`:"OPTIONAL: ADD A LITTLE SWEETENER";
+   label.textContent=missing.length?"STEP 5 OF 5":"RECIPE COMPLETE";progress.style.width=missing.length?"85%":"100%";
   }
-  function render() {
-    const step = current(), data = copy[step];
-    vessel.classList.toggle("bowl-mode", step !== "finish");
-    vessel.classList.toggle("finished-glass", step === "finish");
-    vessel.querySelector(".vessel-label").innerHTML = step === "finish" ? "YOUR<br>GLASS" : "WHISK<br>BOWL";
-    title.textContent = data.title; kicker.textContent = data.kicker;
-    desc.textContent = data.description; tip.textContent = data.tip;
-    hint.textContent = data.hint;
-    const count = state.done.length;
-    stepLabel.textContent = `STEP ${Math.min(count + 1,4)} OF 4`;
-    progress.style.width = `${Math.min((count / 4) * 100,100)}%`;
-    [...tray.querySelectorAll(".ingredient")].forEach(el => {
-      const id = el.dataset.ingredient;
-      el.classList.toggle("used", state.done.includes(id));
-      el.draggable = !state.done.includes(id);
-    });
-    const drinkDone = state.done.includes("milk") && (state.drink === "hot" || state.done.includes("ice"));
-    summary.textContent = count < 3 ? "YOUR RECIPE: IN THE MAKING" : drinkDone ? `YOUR RECIPE: ${state.drink.toUpperCase()} MATCHA ✳` : "YOUR RECIPE: ALMOST THERE";
-    if (count === 3) {
-      const required = state.drink === "iced" ? ["ice","milk"] : ["milk"];
-      const missing = required.filter(x => !state.done.includes(x));
-      hint.textContent = missing.length ? `ADD ${missing[0] === "ice" ? "ICE CUBES" : "150ML MILK"}` : "YOU DID IT!";
-      feedback.textContent = missing.length ? (missing[0] === "ice" ? "Iced mood? Add a handful of ice cubes to your glass." : "Add 150ml of your favourite milk.") : "Your matcha is ready. Sweetener is optional — add it if you like!";
-    }
-  }
-  function addIngredient(id) {
-    if (state.done.includes(id)) return;
-    const step = current();
-    const valid = step === "matcha" ? id === "matcha" :
-      step === "water" ? id === "water" :
-      step === "whisk" ? id === "whisk" :
-      (id === "milk" || id === "ice" || id === "sweetener");
-    if (!valid) {
-      feedback.textContent = "Not quite yet! Follow the highlighted step first ✳";
-      return;
-    }
-    state.done.push(id);
-    if (id === "matcha") vessel.classList.add("has-matcha");
-    if (id === "water") vessel.classList.add("has-water");
-    if (id === "whisk") vessel.classList.add("has-whisk");
-    if (id === "ice") vessel.classList.add("has-ice");
-    if (id === "milk") vessel.classList.add("has-milk");
-    if (id === "sweetener") vessel.classList.add("has-sweetener");
-    feedback.textContent = id === "sweetener" ? "A little sweetness, if that's your thing!" : copy[step].feedback;
-    render();
-    if (id === "whisk") { hint.textContent = state.drink === "iced" ? "NEXT: ICE + MILK" : "NEXT: WARM MILK"; }
-  }
-  tray.addEventListener("dragstart", e => {
-    const item = e.target.closest(".ingredient");
-    if (!item || item.classList.contains("used")) return;
-    e.dataTransfer.setData("text/plain", item.dataset.ingredient);
-  });
-  zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
-  zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
-  zone.addEventListener("drop", e => {
-    e.preventDefault(); zone.classList.remove("drag-over");
-    addIngredient(e.dataTransfer.getData("text/plain"));
-  });
-  tray.addEventListener("click", e => {
-    const item = e.target.closest(".ingredient");
-    if (item) addIngredient(item.dataset.ingredient);
-  });
-  buttons.forEach(btn => btn.addEventListener("click", () => {
-    state.drink = btn.dataset.drink;
-    buttons.forEach(b => b.classList.toggle("active", b === btn));
-    feedback.textContent = state.drink === "iced" ? "Iced matcha selected. We'll finish with ice + milk." : "Warm matcha selected. We'll finish with warm milk — no ice needed.";
-    render();
-  }));
-  document.querySelector("#reset-game").addEventListener("click", () => {
-    state.done = []; vessel.className = "mix-vessel bowl-mode";
-    feedback.textContent = "Fresh start! Drag the ingredient into the glass — or tap it.";
-    render();
-  });
+  if(state.done.includes("ice"))glass.classList.add("has-ice");
+  if(state.done.includes("milk"))glass.classList.add("has-milk");
+  summary.textContent=state.done.includes("milk")&&!missing.length?`${state.drink.toUpperCase()} MATCHA · MADE BY YOU ✳`:"YOUR RECIPE: IN THE MAKING";
+ }
+ function add(id){
+  if(state.done.includes(id))return;
+  const i=stepIndex();
+  const allowed= i<4 ? id===steps[i].id : (id==="milk"||id==="ice"||id==="sweetener");
+  if(!allowed){feedback.textContent="Not quite yet! Follow the highlighted ingredient — one step at a time ✳";return;}
+  if(i>=4 && id==="ice" && state.drink!=="iced"){feedback.textContent="You're making the warm version — skip the ice and add your milk.";return;}
+  if(i>=4 && id==="sweetener"){state.done.push(id);feedback.textContent="Sweet little finishing touch. Enjoy your matcha!";render();return;}
+  state.done.push(id);
+  feedback.textContent= id==="matcha"?"4g in the bowl — lovely start!":id==="water"?"60ml added. Now get ready to whisk!":id==="whisk"?"Look at that foam! Next, pour your matcha into the glass.":id==="pour"?"Base transferred! Finish your drink with ice (iced) or milk (warm).":id==="ice"?"Clink clink! Ice cubes added.": "Milk added — your matcha is coming together!";
   render();
+ }
+ tray.addEventListener("dragstart",e=>{const el=e.target.closest(".ingredient");if(el&&!el.classList.contains("used"))e.dataTransfer.setData("text/plain",el.dataset.ingredient);});
+ [bowl,glass].forEach(target=>{target.addEventListener("dragover",e=>e.preventDefault());target.addEventListener("drop",e=>{e.preventDefault();add(e.dataTransfer.getData("text/plain"));});});
+ tray.addEventListener("click",e=>{const el=e.target.closest(".ingredient");if(el)add(el.dataset.ingredient);});
+ tabs.forEach(btn=>btn.addEventListener("click",()=>{state.drink=btn.dataset.drink;tabs.forEach(t=>t.classList.toggle("active",t===btn));feedback.textContent=state.drink==="iced"?"Iced mood selected. We'll finish with ice + milk.":"Warm mood selected. No ice needed — just warm milk.";render();}));
+ document.querySelector("#reset-game").addEventListener("click",()=>{state.done=[];bowl.className="bowl-graphic";glass.className="glass-graphic";feedback.textContent="Fresh start! Drag the 4g matcha card into your bowl.";render();});
+ render();
 })();
