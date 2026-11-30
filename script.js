@@ -283,7 +283,7 @@ updatePrices(); renderCart();
   scene.classList.toggle("vessel-mug",["warm","hotchoc"].includes(state.recipe));
   scene.classList.toggle("vessel-coupe",state.recipe==="tiramisu");
   const art=document.querySelector("#added-ingredient-art");
-  art.innerHTML=""; art.style.display="none";
+  art.innerHTML=""; art.style.display="none"; art.setAttribute("aria-hidden","true");
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
   blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));

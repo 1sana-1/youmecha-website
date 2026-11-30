@@ -445,3 +445,44 @@
   .stage-scene .blender-graphic{left:50%!important;bottom:48px!important;transform:translateX(-50%) scale(.82)!important;transform-origin:bottom center!important}
   .stage-scene .cola-can{right:23%!important;top:28px!important}
 }
+
+
+/* FINAL CLEAN SCENE: no loose ingredient emojis anywhere above the stations */
+.stage-scene #added-ingredient-art,
+.stage-scene .added-ingredient-art,
+.stage-scene > .ingredient,
+.stage-scene > .ingredient-art,
+.stage-scene .scene-sun{
+  display:none!important;
+  visibility:hidden!important;
+}
+.stage-scene .blender-fruit{
+  display:none!important;
+}
+.stage-scene .blender-graphic.blending .blender-fruit,
+.stage-scene .blender-graphic.filled .blender-fruit{
+  display:block!important;
+  position:absolute!important;
+  left:34px!important;right:34px!important;top:48px!important;
+  font-size:20px!important;letter-spacing:-5px!important;
+  text-align:center!important;
+}
+.stage-scene .glass-graphic{
+  overflow:hidden!important;
+}
+.stage-scene .glass-toppings{
+  overflow:hidden!important;
+  top:12%!important;
+  left:12%!important;right:12%!important;
+  height:25%!important;
+  align-content:flex-start!important;
+  justify-content:center!important;
+  clip-path:inset(0 0 0 0 round 18px 18px 0 0)!important;
+}
+.stage-scene .glass-toppings .topper{
+  max-width:32px!important;
+  max-height:32px!important;
+}
+.stage-scene .glass-graphic.has-cream .glass-toppings{
+  top:2%!important;height:22%!important;overflow:hidden!important;
+}
