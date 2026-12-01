@@ -77,8 +77,7 @@ updatePrices(); renderCart();
  const tray=document.querySelector("#ingredient-tray"); if(!tray)return;
  // Tiny original sound effects generated with Web Audio (no external files or downloads).
  let audioContext=null, soundEnabled=true;
- const soundButton=document.querySelector("#playlab-sound-toggle");
- function audio(){
+function audio(){
    if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
    if(audioContext.state==="suspended") audioContext.resume();
    return audioContext;
@@ -129,11 +128,6 @@ updatePrices(); renderCart();
        tone(520,0,.12,"sine",.022,660);tone(780,.12,.2,"sine",.02,980);
      }
    }catch(e){/* Audio is an enhancement; the recipe remains playable if unavailable. */}
- }
- if(soundButton){
-   const paintSoundButton=()=>{soundButton.setAttribute("aria-pressed",String(soundEnabled));soundButton.innerHTML=soundEnabled?"♫ SOUND ON":"♪ SOUND OFF";};
-   soundButton.addEventListener("click",()=>{soundEnabled=!soundEnabled;if(soundEnabled){try{audio();playSound("complete");}catch(e){}}paintSoundButton();});
-   paintSoundButton();
  }
 
  const bowl=document.querySelector("#bowl-graphic"), glass=document.querySelector("#glass-graphic"), stove=document.querySelector("#stove-graphic"), blender=document.querySelector("#blender-graphic");
@@ -272,7 +266,7 @@ updatePrices(); renderCart();
    tip.textContent="YOU DID IT · A little practice makes your perfect cup.";
    hint.textContent="RECIPE COMPLETE";label.textContent="100% COMPLETE";progress.style.width="100%";
    summary.textContent=recipes[state.recipe].name.toUpperCase()+" · MADE BY YOU ✳";
-   document.querySelector("#added-ingredient-art").innerHTML="";
+   
    renderGlassToppings();
    stove.classList.remove("visible","on");return;
   }
@@ -282,8 +276,7 @@ updatePrices(); renderCart();
   const scene=document.querySelector(".stage-scene");
   scene.classList.toggle("vessel-mug",["warm","hotchoc"].includes(state.recipe));
   scene.classList.toggle("vessel-coupe",state.recipe==="tiramisu");
-  const art=document.querySelector("#added-ingredient-art");
-  art.innerHTML=""; art.style.display="none"; art.setAttribute("aria-hidden","true");
+  
   stove.classList.toggle("visible",s[2]==="STOVE");
   stove.classList.toggle("on",state.done.includes("stove")&&!state.done.includes("warmmilk"));
   blender.classList.toggle("visible",s[2]==="BLENDER" || state.recipe==="strawberry" && state.done.includes("blend") && !state.done.includes("puree"));

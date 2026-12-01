@@ -486,3 +486,18 @@
 .stage-scene .glass-graphic.has-cream .glass-toppings{
   top:2%!important;height:22%!important;overflow:hidden!important;
 }
+
+
+/* Final Play Lab cleanup: remove the decorative ingredient-emoji row and audio toggle strip */
+#added-ingredient-art,
+.added-ingredient-art,
+.playlab-audio-bar,
+#playlab-sound-toggle,
+.stage-spark,
+.scene-sun{
+  display:none!important;
+  visibility:hidden!important;
+}
+.stage-scene .blender-fruit{display:none!important}
+.stage-scene .blender-graphic.filled .blender-fruit,
+.stage-scene .blender-graphic.blending .blender-fruit{display:block!important}
